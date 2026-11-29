@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a0c12">
+<title>ANG Esports Tournament Manager</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0a0c12;--bg2:#0f121a;--panel:#141824;--panel2:#1b2030;--line:#262c3e;--line2:#343b52;
+  --gold:#f2b632;--gold2:#ffd36e;--red:#e4313f;--text:#eef0f6;--muted:#8e95ab;--green:#35d39a;
+  --display:"Barlow Condensed","Arial Narrow",Impact,sans-serif;
+  --body:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 var(--body);
+  background-image:radial-gradient(900px 420px at 85% -10%,#f2b6321a,transparent 60%),radial-gradient(700px 380px at -10% 0%,#e4313f14,transparent 60%);
+  background-attachment:fixed;padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+h1,h2,h3{font-family:var(--display);margin:0;letter-spacing:.5px;text-transform:uppercase;line-height:1.05}
+h1{font-size:clamp(40px,9vw,60px);font-weight:800}
+h2{font-size:30px;font-weight:700}
+h3{font-size:21px;font-weight:700}
+p{color:var(--muted);margin:6px 0 0}
+.muted{color:var(--muted);font-size:13px}
+.gold{color:var(--gold)}
+:focus-visible{outline:2px solid var(--gold2);outline-offset:2px}
+
+/* Header */
+header{position:sticky;top:0;z-index:10;background:#0a0c12eb;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);padding:calc(10px + env(safe-area-inset-top)) 18px 10px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+header::after{content:"";position:absolute;left:0;bottom:-1px;height:2px;width:100%;background:linear-gradient(90deg,var(--red),var(--gold) 45%,transparent)}
+.brand{display:flex;align-items:center;gap:11px}
+.logo{width:38px;height:38px;display:grid;place-items:center;background:linear-gradient(135deg,var(--gold),#b8861a);color:#14100a;
+  font:800 19px var(--display);letter-spacing:.5px;clip-path:polygon(50% 0,100% 20%,100% 70%,50% 100%,0 70%,0 20%)}
+.brand-name{font:800 22px var(--display);letter-spacing:2px;line-height:1}
+.brand-name small{display:block;font:600 11px var(--body);letter-spacing:2.5px;color:var(--gold);margin-top:3px}
+
+main{max-width:780px;margin:auto;padding:22px 16px}
+
+/* Cards */
+.card{background:linear-gradient(180deg,var(--panel),var(--bg2));border:1px solid var(--line);border-radius:14px;padding:18px;margin:0 0 16px}
+.card-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
+.hero{position:relative;overflow:hidden;padding:30px 22px;border-color:#5a4616;
+  background:linear-gradient(120deg,#0a0c12e6 30%,#0a0c1280),repeating-linear-gradient(115deg,#ffffff06 0 2px,transparent 2px 14px),var(--panel)}
+.hero::before{content:"";position:absolute;right:-60px;top:-60px;width:240px;height:240px;background:radial-gradient(circle,#f2b63240,transparent 65%)}
+.hero::after{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:linear-gradient(var(--gold),var(--red))}
+.hero p{max-width:460px;font-size:15px;position:relative}
+.hero h1{position:relative}
+.kicker{color:var(--gold);font-weight:700;letter-spacing:2px;font-size:12px;text-transform:uppercase;margin-bottom:8px}
+
+/* Forms */
+label{display:block;color:var(--muted);font-size:13px;font-weight:500;margin:14px 0 6px}
+input,select{width:100%;min-height:48px;border:1px solid var(--line2);border-radius:10px;background:#0d1019;color:var(--text);padding:0 14px;font:inherit;outline:none;transition:border-color .15s,box-shadow .15s}
+input::placeholder{color:#5d647a}
+input:focus,select:focus{border-color:var(--gold);box-shadow:0 0 0 3px #f2b63222}
+select{appearance:none;-webkit-appearance:none;padding-right:38px;background-image:linear-gradient(45deg,transparent 50%,var(--gold) 50%),linear-gradient(135deg,var(--gold) 50%,transparent 50%);background-position:calc(100% - 20px) 21px,calc(100% - 15px) 21px;background-size:5px 5px;background-repeat:no-repeat}
+
+/* Buttons */
+button{border:0;border-radius:10px;min-height:46px;padding:0 18px;font:700 14px var(--body);letter-spacing:.3px;cursor:pointer;
+  background:linear-gradient(180deg,var(--gold2),var(--gold));color:#16110a;transition:transform .1s,filter .15s}
+button:hover{filter:brightness(1.07)}button:active{transform:scale(.98)}
+button.secondary{background:var(--panel2);border:1px solid var(--line2);color:var(--text)}
+button.secondary:hover{border-color:var(--gold)}
+button.danger{background:transparent;border:1px solid #6b2630;color:#ff7b88}
+button.danger:hover{background:#e4313f22}
+button:disabled{opacity:.45;cursor:not-allowed}
+button.sm{min-height:38px;padding:0 14px;font-size:13px}
+.full{width:100%}.mt{margin-top:18px}
+.row{display:flex;gap:8px;align-items:center}
+
+/* Pills & tags */
+.pill{display:inline-flex;align-items:center;gap:6px;border-radius:20px;padding:5px 12px;background:#35d39a18;color:var(--green);font-size:12px;font-weight:700;white-space:nowrap}
+.pill::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.tag{display:inline-block;font:700 12px var(--display);letter-spacing:1px;border:1px solid #7a6020;background:#f2b6321a;color:var(--gold);border-radius:5px;padding:1px 7px;margin-left:8px;vertical-align:2px}
+
+/* Lists */
+.item{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
+.item:last-child{border-bottom:0;padding-bottom:0}.item:first-child{padding-top:0}
+.item b{font-size:16px;overflow-wrap:anywhere}
+.avatar{width:42px;height:42px;flex:0 0 42px;border-radius:10px;background:var(--panel2);border:1px solid var(--line2);display:grid;place-items:center;font:700 16px var(--display);letter-spacing:.5px;color:var(--gold)}
+.who{display:flex;align-items:center;gap:12px;min-width:0}
+.stats{display:flex;gap:16px;margin-top:4px}
+.stats span{font-size:13px;color:var(--muted)}.stats strong{color:var(--text)}
+
+/* Score entry */
+.team-card{padding:0;overflow:hidden}
+.team-top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 18px}
+.team-card.open{border-color:#6b551a}
+.expand{display:none;padding:16px 18px 18px;border-top:1px solid var(--line);background:#0c0f17}.expand.open{display:block}
+.segment{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.segment button{background:var(--panel2);border:1px solid var(--line2);color:var(--text);min-height:48px}
+.segment button.selected{background:linear-gradient(180deg,var(--gold2),var(--gold));color:#16110a;border-color:var(--gold)}
+.input-panel{margin-top:6px}
+.hint{font-size:13px;color:var(--muted);margin:14px 0 0;text-align:center}
+
+/* Leaderboard */
+.board-row{display:grid;grid-template-columns:44px 1fr auto;align-items:center;gap:14px;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:var(--panel);margin-bottom:8px;position:relative;overflow:hidden}
+.board-row .rank{width:44px;height:44px;border-radius:10px;display:grid;place-items:center;font:800 24px var(--display);background:var(--panel2);color:var(--muted)}
+.board-row .name{font-weight:700;font-size:16px;overflow-wrap:anywhere}
+.board-row .pts{text-align:right;font:800 30px/1 var(--display);color:var(--text)}
+.board-row .pts small{display:block;font:600 11px var(--body);letter-spacing:1.5px;color:var(--muted);margin-top:3px}
+.board-row.r1{border-color:#8a6a1c;background:linear-gradient(90deg,#f2b63222,var(--panel) 70%)}
+.board-row.r1 .rank{background:linear-gradient(135deg,var(--gold2),var(--gold));color:#14100a}
+.board-row.r1 .pts{color:var(--gold2)}
+.board-row.r2 .rank{background:#c9ced9;color:#14161c}
+.board-row.r3 .rank{background:#c98a52;color:#1a1008}
+.board-row.r2,.board-row.r3{border-color:var(--line2)}
+
+.empty{text-align:center;padding:30px 12px;color:var(--muted)}
+.empty b{display:block;color:var(--text);font-size:16px;margin-bottom:4px}
+
+/* Bottom nav */
+nav{position:fixed;bottom:0;left:0;right:0;z-index:10;display:grid;grid-template-columns:repeat(3,1fr);background:#0a0c12f2;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+nav button{background:transparent;color:var(--muted);border-radius:0;min-height:64px;padding:8px 2px;font-size:12px;font-weight:600;position:relative;letter-spacing:.2px}
+nav button svg{display:block;margin:0 auto 4px;width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+nav button.active{color:var(--gold)}
+nav button.active::before{content:"";position:absolute;top:0;left:25%;right:25%;height:3px;border-radius:0 0 3px 3px;background:var(--gold)}
+nav button:hover{filter:none;color:var(--text)}nav button.active:hover{color:var(--gold)}
+
+.toast{position:fixed;bottom:92px;left:50%;transform:translateX(-50%);z-index:20;background:var(--panel2);border:1px solid var(--gold);border-radius:10px;padding:12px 18px;max-width:90%;box-shadow:0 10px 40px #000a;font-weight:500;font-size:14px}
+
+@media(min-width:640px){main{padding:30px 22px}.hero{padding:40px 34px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand"><div class="logo">A</div><div class="brand-name">ANG ESPORTS<small>TOURNAMENT MANAGER</small></div></div>
+  <button class="secondary sm" id="backHome" style="display:none">All tournaments</button>
+</header>
+<main id="app"></main>
+<nav id="nav" hidden>
+  <button data-page="teams"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.500 2.400 6.500 6"/><path d="M16 4.800a3.500 3.500 0 010 6.400M18 14.300c2.200.7 3.500 2.600 3.500 5.700"/></svg>Teams</button>
+  <button data-page="update"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.500"/><circle cx="12" cy="12" r="3.500"/><path d="M12 1.500v4M12 18.500v4M1.500 12h4M18.500 12h4"/></svg>Update points</button>
+  <button data-page="table"><svg viewBox="0 0 24 24"><path d="M7 4h10v5a5 5 0 01-10 0V4z"/><path d="M7 6H4v2a3 3 0 003 3M17 6h3v2a3 3 0 01-3 3M12 14v4M8 21h8M9.500 18h5"/></svg>Points table</button>
+</nav>
+<div id="toast" class="toast" hidden></div>
+<script>
+const DB_KEY='ang_esports_tournaments_v2';
+const defaultScoring={kill:1,place:[12,9,8,7,6,5,4,3,2,1,0,0]};
+let db=loadDB(),activeId=null,page='home',expandedTeam=null,activeAction=null,toastTimer;
+function loadDB(){try{return JSON.parse(localStorage.getItem(DB_KEY))||[]}catch(e){return []}}
+function saveDB(){localStorage.setItem(DB_KEY,JSON.stringify(db))}
+function uid(){return 'T'+Date.now().toString(36)+Math.random().toString(36).slice(2,6)}
+function tournament(){return db.find(t=>t.id===activeId)}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function toast(msg){const el=document.getElementById('toast');el.textContent=msg;el.hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.hidden=true,2300)}
+function go(p){page=p;expandedTeam=null;activeAction=null;render();window.scrollTo(0,0)}
+function createTournament(){const name=document.getElementById('newName').value.trim();const date=document.getElementById('newDate').value;if(!name)return toast('Enter a tournament name');const t={id:uid(),name,date,teams:[],scoring:structuredClone(defaultScoring),created:Date.now()};db.unshift(t);saveDB();activeId=t.id;go('teams')}
+function openTournament(id){activeId=id;go('teams')}
+function deleteTournament(id){if(!confirm('Delete this tournament and all its data?'))return;db=db.filter(t=>t.id!==id);saveDB();if(activeId===id)activeId=null;go('home')}
+function addTeam(){const t=tournament(),name=document.getElementById('teamName').value.trim(),tag=document.getElementById('teamTag').value.trim().toUpperCase();if(!name||tag.length<2||tag.length>5)return toast('Enter a team name and a 2–5 character tag');if(t.teams.some(x=>x.name.toLowerCase()===name.toLowerCase()||x.tag===tag))return toast('Team name or tag already exists');t.teams.push({id:uid(),name,tag,kills:0,positionPoints:0,killPoints:0,total:0,updates:0});saveDB();render();toast('Team registered')}
+function removeTeam(id){if(!confirm('Remove this team?'))return;const t=tournament();t.teams=t.teams.filter(x=>x.id!==id);saveDB();render()}
+function toggleTeam(id){expandedTeam=expandedTeam===id?null:id;activeAction=null;render()}
+function chooseAction(a){activeAction=activeAction===a?null:a;render()}
+function updateTeam(id){
+ const t=tournament(),team=t.teams.find(x=>x.id===id);
+ if(!team||!activeAction)return toast('Select a scoring action first');
+ if(activeAction==='kills'){
+   const input=document.getElementById('killsInput');
+   const kills=input?Number(input.value):NaN;
+   if(!Number.isInteger(kills)||kills<1)return toast('Enter at least 1 kill');
+   team.kills+=kills;
+   team.killPoints=team.kills*t.scoring.kill;
+ }else if(activeAction==='position'){
+   const input=document.getElementById('placeInput');
+   const place=input?Number(input.value):NaN;
+   if(!Number.isInteger(place)||place<1||place>t.scoring.place.length)return toast('Choose a valid finishing position');
+   team.positionPoints+=t.scoring.place[place-1]||0;
+ }
+ team.total=team.killPoints+team.positionPoints;
+ team.updates++;
+ saveDB();expandedTeam=null;activeAction=null;render();toast('Points updated for '+team.name);
+}
+function standings(){return [...tournament().teams].sort((a,b)=>b.total-a.total||b.kills-a.kills||a.name.localeCompare(b.name))}
+function renderHome(){document.getElementById('nav').hidden=true;document.getElementById('backHome').style.display='none';return `
+<section class="card hero"><div class="kicker">Official tournament platform</div><h1>Run your<br><span class="gold">tournament.</span></h1><p>Create a tournament, register teams, enter match points and publish a live leaderboard.</p></section>
+<section class="card"><div class="card-head"><h2>Create tournament</h2></div><label for="newName" style="margin-top:0">Tournament name</label><input id="newName" maxlength="60" placeholder="e.g. ANG Championship Season 1"><label for="newDate">Tournament date (optional)</label><input id="newDate" type="date"><button class="full mt" onclick="createTournament()">Create tournament</button></section>
+<section class="card"><div class="card-head"><h2>Your tournaments</h2><span class="pill">${db.length} saved</span></div>${db.length?db.map(t=>`<div class="item"><div style="min-width:0"><b>${esc(t.name)}</b><div class="muted">${t.date?esc(t.date):'Date not set'} · ${t.teams.length} teams</div></div><div class="row" style="flex:0 0 auto"><button class="secondary sm" onclick="openTournament('${t.id}')">Open</button><button class="danger sm" aria-label="Delete tournament" onclick="deleteTournament('${t.id}')">Delete</button></div></div>`).join(''):'<div class="empty"><b>No tournaments yet</b>Create your first tournament above to get started.</div>'}</section>`}
+function renderTeams(t){return `<div class="card-head" style="margin-bottom:18px"><div><div class="kicker" style="margin-bottom:4px">Tournament</div><h2>${esc(t.name)}</h2></div><span class="pill">${t.teams.length} teams</span></div>
+<section class="card"><div class="card-head" style="margin-bottom:0"><h3>Register a team</h3></div><label for="teamName">Team name</label><input id="teamName" maxlength="30" placeholder="Enter team name"><label for="teamTag">Team tag (2–5 characters)</label><input id="teamTag" maxlength="5" placeholder="e.g. ANG"><button class="full mt" onclick="addTeam()">Add team</button></section>
+<section class="card"><div class="card-head"><h3>Registered teams</h3></div>${t.teams.length?t.teams.map(x=>`<div class="item"><div class="who"><div class="avatar">${esc(x.tag.slice(0,3))}</div><div style="min-width:0"><b>${esc(x.name)}</b><span class="tag">${esc(x.tag)}</span><div class="stats"><span><strong>${x.kills}</strong> kills</span><span><strong>${x.total}</strong> pts</span></div></div></div><button class="danger sm" onclick="removeTeam('${x.id}')">Remove</button></div>`).join(''):'<div class="empty"><b>No teams registered</b>Add your first team using the form above.</div>'}</section>`}
+function renderUpdate(t){return `<div style="margin-bottom:18px"><div class="kicker" style="margin-bottom:4px">Live score entry</div><h2>Update points</h2><p>Select a team to add kill points or finishing-position points.</p></div>${t.teams.length?t.teams.map(x=>`<section class="card team-card ${expandedTeam===x.id?'open':''}"><div class="team-top"><div class="who"><div class="avatar">${esc(x.tag.slice(0,3))}</div><div style="min-width:0"><b style="overflow-wrap:anywhere">${esc(x.name)}</b><span class="tag">${esc(x.tag)}</span><div class="stats"><span><strong>${x.kills}</strong> kills</span><span><strong>${x.total}</strong> pts</span></div></div></div><button class="${expandedTeam===x.id?'secondary':''} sm" onclick="toggleTeam('${x.id}')">${expandedTeam===x.id?'Close':'Select team'}</button></div>
+<div class="expand ${expandedTeam===x.id?'open':''}">
+<div class="segment"><button class="${activeAction==='kills'?'selected':''}" onclick="chooseAction('kills')">Add kill points</button><button class="${activeAction==='position'?'selected':''}" onclick="chooseAction('position')">Add position points</button></div>
+${activeAction==='kills'?`<div class="input-panel"><label for="killsInput">Number of kills to add</label><input id="killsInput" type="number" inputmode="numeric" min="0" step="1" placeholder="Enter kills"><div class="muted" style="margin-top:8px">${t.scoring.kill} point(s) per kill</div></div>`:''}
+${activeAction==='position'?`<div class="input-panel"><label for="placeInput">Finishing position</label><select id="placeInput"><option value="0">Choose position</option>${t.scoring.place.map((p,i)=>`<option value="${i+1}">${i+1}${i===0?'st':i===1?'nd':i===2?'rd':'th'} place — ${p} points</option>`).join('')}</select></div>`:''}
+${activeAction?`<button class="full mt" onclick="updateTeam('${x.id}')">Update ${esc(x.name)}'s points</button>`:'<p class="hint">Choose one of the two actions above to enter points.</p>'}
+</div></section>`).join(''):'<div class="card empty"><b>No teams yet</b>Add teams first to start updating points.</div>'}`}
+function renderTable(t){
+ const list=standings();
+ return `<div style="margin-bottom:18px"><div class="kicker" style="margin-bottom:4px">Live leaderboard</div><h2>Points table</h2><p>Standings update automatically and are sorted by total points.</p></div>
+ ${list.length?list.map((x,i)=>`<div class="board-row ${i<3?'r'+(i+1):''}"><div class="rank">${i+1}</div><div style="min-width:0"><div class="name">${esc(x.name)}</div><div class="muted">${esc(x.tag)} · ${x.kills} kills</div></div><div class="pts">${x.total}<small>PTS</small></div></div>`).join(''):'<div class="card empty"><b>No standings yet</b>Your points table will appear here after you register teams.</div>'}`;
+}
+function render(){const app=document.getElementById('app'),nav=document.getElementById('nav'),back=document.getElementById('backHome');if(page==='home'||!tournament()){page='home';app.innerHTML=renderHome();return}const t=tournament();nav.hidden=false;back.style.display='block';document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===page));app.innerHTML=page==='teams'?renderTeams(t):page==='update'?renderUpdate(t):renderTable(t)}
+document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>go(b.dataset.page)));
+document.getElementById('backHome').addEventListener('click',()=>{activeId=null;go('home')});
+render();
+</script>
+</body>
+</html>
