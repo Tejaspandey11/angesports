@@ -65,8 +65,8 @@ p { color:var(--muted);margin:6px 0 0; }
 .gold { color:var(--gold); }
 
 :focus-visible {
-  outline:2px solid var(--gold2);
-  outline-offset:2px;
+  outline:3px solid var(--gold2);
+  outline-offset:3px;
 }
 
 /* HEADER */
@@ -74,7 +74,7 @@ p { color:var(--muted);margin:6px 0 0; }
 header {
   position:sticky;
   top:0;
-  z-index:10;
+  z-index:20;
   background:#0a0c12eb;
   backdrop-filter:blur(10px);
   -webkit-backdrop-filter:blur(10px);
@@ -110,7 +110,6 @@ header::after {
   background:linear-gradient(135deg,var(--gold),#b8861a);
   color:#14100a;
   font:800 19px var(--display);
-  letter-spacing:.5px;
   clip-path:polygon(50% 0,100% 20%,100% 70%,50% 100%,0 70%,0 20%);
 }
 
@@ -129,9 +128,9 @@ header::after {
 }
 
 main {
-  max-width:780px;
+  max-width:1000px;
   margin:auto;
-  padding:22px 16px;
+  padding:24px 18px;
 }
 
 /* CARDS */
@@ -140,7 +139,7 @@ main {
   background:linear-gradient(180deg,var(--panel),var(--bg2));
   border:1px solid var(--line);
   border-radius:14px;
-  padding:18px;
+  padding:20px;
   margin:0 0 16px;
 }
 
@@ -155,7 +154,7 @@ main {
 .hero {
   position:relative;
   overflow:hidden;
-  padding:30px 22px;
+  padding:40px 34px;
   border-color:#5a4616;
   background:
     linear-gradient(120deg,#0a0c12e6 30%,#0a0c1280),
@@ -183,13 +182,8 @@ main {
   background:linear-gradient(var(--gold),var(--red));
 }
 
-.hero p {
-  max-width:460px;
-  font-size:15px;
-  position:relative;
-}
-
-.hero h1 { position:relative; }
+.hero h1,.hero p { position:relative; }
+.hero p { max-width:460px;font-size:15px; }
 
 .kicker {
   color:var(--gold);
@@ -206,7 +200,7 @@ label {
   display:block;
   color:var(--muted);
   font-size:13px;
-  font-weight:500;
+  font-weight:600;
   margin:14px 0 6px;
 }
 
@@ -230,6 +224,11 @@ input:focus {
   box-shadow:0 0 0 3px #f2b63222;
 }
 
+input::-webkit-inner-spin-button,
+input::-webkit-outer-spin-button {
+  opacity:1;
+}
+
 /* BUTTONS */
 
 button {
@@ -245,7 +244,7 @@ button {
   transition:transform .1s,filter .15s;
 }
 
-button:hover { filter:brightness(1.07); }
+button:hover { filter:brightness(1.08); }
 button:active { transform:scale(.98); }
 
 button.secondary {
@@ -265,9 +264,14 @@ button.danger {
 button.danger:hover { background:#e4313f22; }
 
 button.sm {
-  min-height:38px;
-  padding:0 14px;
+  min-height:40px;
+  padding:0 15px;
   font-size:13px;
+}
+
+button:disabled {
+  opacity:.45;
+  cursor:not-allowed;
 }
 
 .full { width:100%; }
@@ -326,11 +330,7 @@ button.sm {
   border-bottom:1px solid var(--line);
 }
 
-.item:last-child {
-  border-bottom:0;
-  padding-bottom:0;
-}
-
+.item:last-child { border-bottom:0;padding-bottom:0; }
 .item:first-child { padding-top:0; }
 
 .item b {
@@ -339,16 +339,15 @@ button.sm {
 }
 
 .avatar {
-  width:42px;
-  height:42px;
-  flex:0 0 42px;
+  width:44px;
+  height:44px;
+  flex:0 0 44px;
   border-radius:10px;
   background:var(--panel2);
   border:1px solid var(--line2);
   display:grid;
   place-items:center;
   font:700 16px var(--display);
-  letter-spacing:.5px;
   color:var(--gold);
 }
 
@@ -384,14 +383,14 @@ button.sm {
   align-items:center;
   justify-content:space-between;
   gap:12px;
-  padding:16px 18px;
+  padding:17px 20px;
 }
 
 .team-card.open { border-color:#6b551a; }
 
 .expand {
   display:none;
-  padding:16px 18px 18px;
+  padding:18px 20px 20px;
   border-top:1px solid var(--line);
   background:#0c0f17;
 }
@@ -399,7 +398,7 @@ button.sm {
 .expand.open { display:block; }
 
 .score-input {
-  font-size:20px;
+  font-size:22px;
   font-weight:700;
   text-align:center;
   min-height:58px;
@@ -416,16 +415,14 @@ button.sm {
 
 .board-row {
   display:grid;
-  grid-template-columns:44px 1fr auto;
+  grid-template-columns:48px 1fr auto;
   align-items:center;
-  gap:14px;
-  padding:14px 16px;
+  gap:16px;
+  padding:16px 20px;
   border:1px solid var(--line);
   border-radius:12px;
   background:var(--panel);
-  margin-bottom:8px;
-  position:relative;
-  overflow:hidden;
+  margin-bottom:9px;
 }
 
 .board-row .rank {
@@ -441,13 +438,13 @@ button.sm {
 
 .board-row .name {
   font-weight:700;
-  font-size:16px;
+  font-size:17px;
   overflow-wrap:anywhere;
 }
 
 .board-row .pts {
   text-align:right;
-  font:800 30px/1 var(--display);
+  font:800 32px/1 var(--display);
   color:var(--text);
 }
 
@@ -480,14 +477,14 @@ button.sm {
   font:600 11px var(--body);
   letter-spacing:1.5px;
   color:var(--muted);
-  margin-top:3px;
+  margin-top:4px;
 }
 
-/* EMPTY STATE */
+/* EMPTY */
 
 .empty {
   text-align:center;
-  padding:30px 12px;
+  padding:35px 12px;
   color:var(--muted);
 }
 
@@ -498,14 +495,14 @@ button.sm {
   margin-bottom:4px;
 }
 
-/* BOTTOM NAVIGATION */
+/* NAVIGATION */
 
 nav {
   position:fixed;
   bottom:0;
   left:0;
   right:0;
-  z-index:10;
+  z-index:15;
   display:grid;
   grid-template-columns:repeat(3,1fr);
   background:#0a0c12f2;
@@ -524,7 +521,6 @@ nav button {
   font-size:12px;
   font-weight:600;
   position:relative;
-  letter-spacing:.2px;
 }
 
 nav button svg {
@@ -562,7 +558,7 @@ nav button.active:hover { color:var(--gold); }
   bottom:92px;
   left:50%;
   transform:translateX(-50%);
-  z-index:20;
+  z-index:30;
   background:var(--panel2);
   border:1px solid var(--gold);
   border-radius:10px;
@@ -573,9 +569,133 @@ nav button.active:hover { color:var(--gold); }
   font-size:14px;
 }
 
-@media(min-width:640px) {
-  main { padding:30px 22px; }
-  .hero { padding:40px 34px; }
+/* DESKTOP */
+
+@media(min-width:768px) {
+  body {
+    padding-bottom:30px;
+  }
+
+  header {
+    padding:12px max(28px,calc((100% - 1100px)/2));
+  }
+
+  main {
+    padding:35px 28px;
+  }
+
+  nav {
+    position:sticky;
+    top:60px;
+    bottom:auto;
+    max-width:944px;
+    margin:20px auto 0;
+    border:1px solid var(--line);
+    border-radius:12px;
+    overflow:hidden;
+    padding:0;
+    box-shadow:0 8px 25px #0005;
+  }
+
+  nav button {
+    min-height:56px;
+    font-size:14px;
+  }
+
+  nav button svg {
+    display:none;
+  }
+
+  nav button.active::before {
+    top:auto;
+    bottom:0;
+    left:25%;
+    right:25%;
+    height:3px;
+  }
+
+  .toast {
+    bottom:25px;
+  }
+
+  .team-top {
+    padding:19px 22px;
+  }
+
+  .expand {
+    padding:22px;
+  }
+
+  .score-input {
+    max-width:350px;
+    display:block;
+    margin:auto;
+  }
+
+  .expand label {
+    text-align:center;
+  }
+
+  .expand .full {
+    max-width:350px;
+    display:block;
+    margin:18px auto 0;
+  }
+
+  .expand .hint {
+    margin-top:14px;
+  }
+
+  .card {
+    padding:24px;
+  }
+
+  .team-card {
+    padding:0;
+  }
+}
+
+@media(min-width:1100px) {
+  main { max-width:1000px; }
+
+  .hero {
+    padding:50px 45px;
+  }
+
+  .hero h1 { font-size:68px; }
+}
+
+@media(max-width:480px) {
+  main { padding:20px 14px; }
+
+  .card { padding:17px; }
+
+  .team-card { padding:0; }
+
+  .team-top {
+    padding:14px;
+    gap:8px;
+  }
+
+  .team-top .who { gap:9px; }
+
+  .team-top button {
+    padding:0 11px;
+    font-size:12px;
+  }
+
+  .board-row {
+    padding:12px;
+    gap:10px;
+  }
+
+  .board-row .rank {
+    width:38px;
+    height:38px;
+  }
+
+  .item .row { gap:5px; }
+  .item .row button { padding:0 10px; }
 }
 
 @media(prefers-reduced-motion:reduce) {
@@ -603,8 +723,6 @@ nav button.active:hover { color:var(--gold); }
   </button>
 </header>
 
-<main id="app"></main>
-
 <nav id="nav" hidden>
   <button data-page="teams">
     <svg viewBox="0 0 24 24">
@@ -621,7 +739,7 @@ nav button.active:hover { color:var(--gold); }
       <circle cx="12" cy="12" r="3.5"/>
       <path d="M12 1.5v4M12 18.5v4M1.5 12h4M18.5 12h4"/>
     </svg>
-    Update points
+    Update Points
   </button>
 
   <button data-page="table">
@@ -629,9 +747,11 @@ nav button.active:hover { color:var(--gold); }
       <path d="M7 4h10v5a5 5 0 01-10 0V4z"/>
       <path d="M7 6H4v2a3 3 0 003 3M17 6h3v2a3 3 0 01-3 3M12 14v4M8 21h8M9.5 18h5"/>
     </svg>
-    Points table
+    Points Table
   </button>
 </nav>
+
+<main id="app"></main>
 
 <div id="toast" class="toast" hidden></div>
 
@@ -678,7 +798,7 @@ function esc(s) {
   }[c]));
 }
 
-/* NOTIFICATIONS */
+/* TOAST */
 
 function toast(msg) {
   const el = document.getElementById('toast');
@@ -711,22 +831,22 @@ function backToHome() {
   go('home');
 }
 
-/* TOURNAMENT MANAGEMENT */
+/* TOURNAMENT */
 
-function createTournament() {
+function createTournament(event) {
+  event.preventDefault();
+
   const name = document.getElementById('newName').value.trim();
   const date = document.getElementById('newDate').value;
 
-  if(!name) {
-    return toast('Enter a tournament name');
-  }
+  if(!name) return toast('Enter a tournament name');
 
   const t = {
-    id: uid(),
+    id:uid(),
     name,
     date,
-    teams: [],
-    created: Date.now()
+    teams:[],
+    created:Date.now()
   };
 
   db.unshift(t);
@@ -749,7 +869,9 @@ function deleteTournament(id) {
 
 /* TEAM MANAGEMENT */
 
-function addTeam() {
+function addTeam(event) {
+  event.preventDefault();
+
   const t = tournament();
 
   const name = document.getElementById('teamName').value.trim();
@@ -767,11 +889,11 @@ function addTeam() {
   }
 
   t.teams.push({
-    id: uid(),
+    id:uid(),
     name,
     tag,
-    total: 0,
-    updates: 0
+    total:0,
+    updates:0
   });
 
   saveDB();
@@ -783,7 +905,6 @@ function removeTeam(id) {
   if(!confirm('Remove this team?')) return;
 
   const t = tournament();
-
   t.teams = t.teams.filter(x => x.id !== id);
 
   saveDB();
@@ -795,31 +916,38 @@ function removeTeam(id) {
 function toggleTeam(id) {
   expandedTeam = expandedTeam === id ? null : id;
   render();
+
+  if(expandedTeam) {
+    setTimeout(() => {
+      const input = document.getElementById('scoreInput');
+      if(input) input.focus();
+    }, 50);
+  }
 }
 
-function updateTeam(id) {
+function updateTeam(event, id) {
+  event.preventDefault();
+
   const t = tournament();
   const team = t.teams.find(x => x.id === id);
 
   if(!team) return;
 
   const input = document.getElementById('scoreInput');
-  const score = input ? Number(input.value) : NaN;
+  const raw = input.value.trim();
+  const score = Number(raw);
 
-  if(input.value.trim() === '' ||
-     !Number.isFinite(score) ||
-     score < 0) {
+  if(raw === '' || !Number.isFinite(score) || score < 0) {
     return toast('Enter a valid score');
   }
 
-  // Add new match score to existing total
+  // Add this match score to the existing cumulative total.
   team.total = Number(team.total || 0) + score;
   team.updates = Number(team.updates || 0) + 1;
 
   saveDB();
 
   expandedTeam = null;
-
   render();
 
   toast('Score added for ' + team.name);
@@ -850,8 +978,8 @@ function renderHome() {
       </h1>
 
       <p>
-        Create tournaments, register teams, update match scores
-        and manage your live leaderboard.
+        Create tournaments, register teams, enter match scores
+        and publish a live leaderboard.
       </p>
     </section>
 
@@ -860,25 +988,28 @@ function renderHome() {
         <h2>Create tournament</h2>
       </div>
 
-      <label for="newName" style="margin-top:0">
-        Tournament name
-      </label>
+      <form onsubmit="createTournament(event)">
+        <label for="newName" style="margin-top:0">
+          Tournament name
+        </label>
 
-      <input
-        id="newName"
-        maxlength="60"
-        placeholder="e.g. ANG Championship Season 1"
-      >
+        <input
+          id="newName"
+          maxlength="60"
+          placeholder="e.g. ANG Championship Season 1"
+          required
+        >
 
-      <label for="newDate">
-        Tournament date (optional)
-      </label>
+        <label for="newDate">
+          Tournament date (optional)
+        </label>
 
-      <input id="newDate" type="date">
+        <input id="newDate" type="date">
 
-      <button class="full mt" onclick="createTournament()">
-        Create tournament
-      </button>
+        <button class="full mt" type="submit">
+          Create tournament
+        </button>
+      </form>
     </section>
 
     <section class="card">
@@ -947,25 +1078,29 @@ function renderTeams(t) {
         <h3>Register a team</h3>
       </div>
 
-      <label for="teamName">Team name</label>
+      <form onsubmit="addTeam(event)">
+        <label for="teamName">Team name</label>
 
-      <input
-        id="teamName"
-        maxlength="30"
-        placeholder="Enter team name"
-      >
+        <input
+          id="teamName"
+          maxlength="30"
+          placeholder="Enter team name"
+          required
+        >
 
-      <label for="teamTag">Team tag (2–5 characters)</label>
+        <label for="teamTag">Team tag (2–5 characters)</label>
 
-      <input
-        id="teamTag"
-        maxlength="5"
-        placeholder="e.g. ANG"
-      >
+        <input
+          id="teamTag"
+          maxlength="5"
+          placeholder="e.g. ANG"
+          required
+        >
 
-      <button class="full mt" onclick="addTeam()">
-        Add team
-      </button>
+        <button class="full mt" type="submit">
+          Add team
+        </button>
+      </form>
     </section>
 
     <section class="card">
@@ -1018,7 +1153,7 @@ function renderTeams(t) {
 
 function renderUpdate(t) {
   return `
-    <div style="margin-bottom:18px">
+    <div style="margin-bottom:20px">
       <div class="kicker" style="margin-bottom:4px">
         Manual score entry
       </div>
@@ -1058,10 +1193,12 @@ function renderUpdate(t) {
             </div>
 
             <button
+              type="button"
               class="${
                 expandedTeam === x.id ? 'secondary' : ''
               } sm"
               onclick="toggleTeam('${x.id}')"
+              aria-expanded="${expandedTeam === x.id}"
             >
               ${expandedTeam === x.id ? 'Close' : 'Select team'}
             </button>
@@ -1071,31 +1208,33 @@ function renderUpdate(t) {
             expandedTeam === x.id ? 'open' : ''
           }">
 
-            <label for="scoreInput">
-              Enter match score
-            </label>
+            <form onsubmit="updateTeam(event,'${x.id}')">
 
-            <input
-              id="scoreInput"
-              class="score-input"
-              type="number"
-              inputmode="decimal"
-              min="0"
-              step="any"
-              placeholder="0"
-              autocomplete="off"
-            >
+              <label for="scoreInput">
+                Enter match score
+              </label>
 
-            <p class="hint">
-              Current total: ${Number(x.total || 0)} points
-            </p>
+              <input
+                id="scoreInput"
+                class="score-input"
+                type="number"
+                inputmode="decimal"
+                min="0"
+                step="any"
+                placeholder="0"
+                autocomplete="off"
+                required
+              >
 
-            <button
-              class="full mt"
-              onclick="updateTeam('${x.id}')"
-            >
-              Update Points
-            </button>
+              <p class="hint">
+                Current total: ${Number(x.total || 0)} points
+              </p>
+
+              <button class="full mt" type="submit">
+                Update Points
+              </button>
+
+            </form>
 
           </div>
         </section>
@@ -1116,7 +1255,7 @@ function renderTable(t) {
   const list = standings();
 
   return `
-    <div style="margin-bottom:18px">
+    <div style="margin-bottom:20px">
       <div class="kicker" style="margin-bottom:4px">
         Live leaderboard
       </div>
@@ -1193,7 +1332,15 @@ function render() {
   }
 }
 
-/* EVENT LISTENERS */
+/* KEYBOARD SUPPORT */
+
+document.addEventListener('keydown', event => {
+  // Escape closes an expanded team score entry.
+  if(event.key === 'Escape' && expandedTeam) {
+    expandedTeam = null;
+    render();
+  }
+});
 
 document.querySelectorAll('nav button').forEach(b => {
   b.addEventListener('click', () => go(b.dataset.page));
