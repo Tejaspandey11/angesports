@@ -26,7 +26,7 @@
   --muted:#8e95ab;
   --green:#35d39a;
   --display:"Barlow Condensed","Arial Narrow",Impact,sans-serif;
-  --body:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --body:Inter,system-ui,sans-serif;
 }
 
 * {
@@ -64,20 +64,12 @@ p { color:var(--muted);margin:6px 0 0; }
 .muted { color:var(--muted);font-size:13px; }
 .gold { color:var(--gold); }
 
-:focus-visible {
-  outline:2px solid var(--gold2);
-  outline-offset:2px;
-}
-
-/* HEADER */
-
 header {
   position:sticky;
   top:0;
   z-index:10;
   background:#0a0c12eb;
   backdrop-filter:blur(10px);
-  -webkit-backdrop-filter:blur(10px);
   border-bottom:1px solid var(--line);
   padding:calc(10px + env(safe-area-inset-top)) 18px 10px;
   display:flex;
@@ -96,11 +88,7 @@ header::after {
   background:linear-gradient(90deg,var(--red),var(--gold) 45%,transparent);
 }
 
-.brand {
-  display:flex;
-  align-items:center;
-  gap:11px;
-}
+.brand { display:flex;align-items:center;gap:11px; }
 
 .logo {
   width:38px;
@@ -127,13 +115,7 @@ header::after {
   margin-top:3px;
 }
 
-main {
-  max-width:780px;
-  margin:auto;
-  padding:22px 16px;
-}
-
-/* CARDS */
+main { max-width:780px;margin:auto;padding:22px 16px; }
 
 .card {
   background:linear-gradient(180deg,var(--panel),var(--bg2));
@@ -182,12 +164,7 @@ main {
   background:linear-gradient(var(--gold),var(--red));
 }
 
-.hero p {
-  max-width:460px;
-  font-size:15px;
-  position:relative;
-}
-
+.hero p { max-width:460px;font-size:15px;position:relative; }
 .hero h1 { position:relative; }
 
 .kicker {
@@ -198,8 +175,6 @@ main {
   text-transform:uppercase;
   margin-bottom:8px;
 }
-
-/* INPUTS */
 
 label {
   display:block;
@@ -219,7 +194,6 @@ input {
   padding:0 14px;
   font:inherit;
   outline:none;
-  transition:border-color .15s,box-shadow .15s;
 }
 
 input::placeholder { color:#5d647a; }
@@ -228,8 +202,6 @@ input:focus {
   border-color:var(--gold);
   box-shadow:0 0 0 3px #f2b63222;
 }
-
-/* BUTTONS */
 
 button {
   border:0;
@@ -244,8 +216,8 @@ button {
   transition:transform .1s,filter .15s;
 }
 
-button:hover { filter:brightness(1.07); }
 button:active { transform:scale(.98); }
+button:hover { filter:brightness(1.07); }
 
 button.secondary {
   background:var(--panel2);
@@ -261,24 +233,13 @@ button.danger {
   color:#ff7b88;
 }
 
-button.danger:hover { background:#e4313f22; }
-
-button.sm {
-  min-height:38px;
-  padding:0 14px;
-  font-size:13px;
-}
+button.sm { min-height:38px;padding:0 14px;font-size:13px; }
+button:disabled { opacity:.45;cursor:not-allowed; }
 
 .full { width:100%; }
 .mt { margin-top:18px; }
 
-.row {
-  display:flex;
-  gap:8px;
-  align-items:center;
-}
-
-/* TAGS */
+.row { display:flex;gap:8px;align-items:center; }
 
 .pill {
   display:inline-flex;
@@ -314,8 +275,6 @@ button.sm {
   vertical-align:2px;
 }
 
-/* TEAM LIST */
-
 .item {
   display:flex;
   align-items:center;
@@ -325,17 +284,9 @@ button.sm {
   border-bottom:1px solid var(--line);
 }
 
-.item:last-child {
-  border-bottom:0;
-  padding-bottom:0;
-}
-
+.item:last-child { border-bottom:0;padding-bottom:0; }
 .item:first-child { padding-top:0; }
-
-.item b {
-  font-size:16px;
-  overflow-wrap:anywhere;
-}
+.item b { font-size:16px;overflow-wrap:anywhere; }
 
 .avatar {
   width:42px;
@@ -350,32 +301,14 @@ button.sm {
   color:var(--gold);
 }
 
-.who {
-  display:flex;
-  align-items:center;
-  gap:12px;
-  min-width:0;
-}
+.who { display:flex;align-items:center;gap:12px;min-width:0; }
 
-.stats {
-  display:flex;
-  gap:16px;
-  margin-top:4px;
-}
-
-.stats span {
-  font-size:13px;
-  color:var(--muted);
-}
-
+.stats { display:flex;gap:16px;margin-top:4px; }
+.stats span { font-size:13px;color:var(--muted); }
 .stats strong { color:var(--text); }
 
-/* SCORE ENTRY */
-
-.team-card {
-  padding:0;
-  overflow:hidden;
-}
+.team-card { padding:0;overflow:hidden; }
+.team-card.open { border-color:#6b551a; }
 
 .team-top {
   display:flex;
@@ -384,8 +317,6 @@ button.sm {
   gap:12px;
   padding:16px 18px;
 }
-
-.team-card.open { border-color:#6b551a; }
 
 .expand {
   display:none;
@@ -403,14 +334,25 @@ button.sm {
   min-height:58px;
 }
 
+.action-divider {
+  border:0;
+  border-top:1px solid var(--line);
+  margin:20px 0;
+}
+
+.edit-heading {
+  color:var(--gold);
+  font:700 16px var(--display);
+  letter-spacing:1px;
+  text-transform:uppercase;
+}
+
 .hint {
   font-size:13px;
   color:var(--muted);
-  margin:14px 0 0;
+  margin:10px 0 0;
   text-align:center;
 }
-
-/* LEADERBOARD */
 
 .board-row {
   display:grid;
@@ -422,7 +364,6 @@ button.sm {
   border-radius:12px;
   background:var(--panel);
   margin-bottom:8px;
-  position:relative;
   overflow:hidden;
 }
 
@@ -437,11 +378,7 @@ button.sm {
   color:var(--muted);
 }
 
-.board-row .name {
-  font-weight:700;
-  font-size:16px;
-  overflow-wrap:anywhere;
-}
+.board-row .name { font-weight:700;font-size:16px;overflow-wrap:anywhere; }
 
 .board-row .pts {
   text-align:right;
@@ -460,17 +397,8 @@ button.sm {
 }
 
 .board-row.r1 .pts { color:var(--gold2); }
-
-.board-row.r2 .rank {
-  background:#c9ced9;
-  color:#14161c;
-}
-
-.board-row.r3 .rank {
-  background:#c98a52;
-  color:#1a1008;
-}
-
+.board-row.r2 .rank { background:#c9ced9;color:#14161c; }
+.board-row.r3 .rank { background:#c98a52;color:#1a1008; }
 .board-row.r2,.board-row.r3 { border-color:var(--line2); }
 
 .board-row .pts small {
@@ -481,13 +409,7 @@ button.sm {
   margin-top:3px;
 }
 
-/* EMPTY STATE */
-
-.empty {
-  text-align:center;
-  padding:30px 12px;
-  color:var(--muted);
-}
+.empty { text-align:center;padding:30px 12px;color:var(--muted); }
 
 .empty b {
   display:block;
@@ -495,8 +417,6 @@ button.sm {
   font-size:16px;
   margin-bottom:4px;
 }
-
-/* NAVIGATION */
 
 nav {
   position:fixed;
@@ -508,7 +428,6 @@ nav {
   grid-template-columns:repeat(3,1fr);
   background:#0a0c12f2;
   backdrop-filter:blur(12px);
-  -webkit-backdrop-filter:blur(12px);
   border-top:1px solid var(--line);
   padding-bottom:env(safe-area-inset-bottom);
 }
@@ -522,7 +441,6 @@ nav button {
   font-size:12px;
   font-weight:600;
   position:relative;
-  letter-spacing:.2px;
 }
 
 nav button svg {
@@ -550,8 +468,6 @@ nav button.active::before {
   background:var(--gold);
 }
 
-/* TOAST */
-
 .toast {
   position:fixed;
   bottom:92px;
@@ -574,10 +490,7 @@ nav button.active::before {
 }
 
 @media(prefers-reduced-motion:reduce) {
-  * {
-    transition:none!important;
-    scroll-behavior:auto!important;
-  }
+  * { transition:none!important;scroll-behavior:auto!important; }
 }
 </style>
 </head>
@@ -592,7 +505,6 @@ nav button.active::before {
       <small>TOURNAMENT MANAGER</small>
     </div>
   </div>
-
   <button class="secondary sm" id="backHome" style="display:none">
     All tournaments
   </button>
@@ -681,10 +593,7 @@ function toast(msg) {
   el.hidden = false;
 
   clearTimeout(toastTimer);
-
-  toastTimer = setTimeout(() => {
-    el.hidden = true;
-  }, 2300);
+  toastTimer = setTimeout(() => el.hidden = true, 2300);
 }
 
 /* NAVIGATION */
@@ -724,7 +633,6 @@ function createTournament() {
 
   db.unshift(t);
   saveDB();
-
   activeId = t.id;
   go('teams');
 }
@@ -782,57 +690,78 @@ function removeTeam(id) {
   render();
 }
 
-/* SCORE ENTRY */
+/* SELECT TEAM */
 
 function toggleTeam(id) {
   expandedTeam = expandedTeam === id ? null : id;
   render();
 }
 
-function updateTeam(id) {
-  const t = tournament();
-  const team = t.teams.find(x => x.id === id);
+/* COMMON SCORE VALIDATION */
 
-  if(!team) {
-    toast('Team not found');
-    return;
-  }
-
-  // Find this exact team's input.
-  const input = document.getElementById('scoreInput-' + id);
-
-  if(!input) {
-    toast('Score input not found');
-    return;
-  }
-
-  const rawScore = input.value.trim();
-
-  if(rawScore === '') {
+function readScore(input) {
+  if(!input || input.value.trim() === '') {
     toast('Please enter a score');
-    input.focus();
-    return;
+    if(input) input.focus();
+    return null;
   }
 
-  const score = Number(rawScore);
+  const score = Number(input.value);
 
   if(!Number.isFinite(score) || score < 0) {
     toast('Please enter a valid score');
     input.focus();
-    return;
+    return null;
   }
 
-  // Add the match score to the cumulative total.
+  return score;
+}
+
+/* ADD POINTS */
+
+function updateTeam(id) {
+  const t = tournament();
+  const team = t.teams.find(x => x.id === id);
+
+  if(!team) return;
+
+  const input = document.getElementById('addScore-' + id);
+  const score = readScore(input);
+
+  if(score === null) return;
+
   team.total = Number(team.total || 0) + score;
   team.updates = Number(team.updates || 0) + 1;
 
   saveDB();
-
   expandedTeam = null;
-
   render();
 
   toast('+' + score + ' points added to ' + team.name);
+}
+
+/* EDIT EXISTING TOTAL SCORE */
+
+function editTeamScore(id) {
+  const t = tournament();
+  const team = t.teams.find(x => x.id === id);
+
+  if(!team) return;
+
+  const input = document.getElementById('editScore-' + id);
+  const score = readScore(input);
+
+  if(score === null) return;
+
+  const oldScore = Number(team.total || 0);
+
+  team.total = score;
+
+  saveDB();
+  expandedTeam = null;
+  render();
+
+  toast(team.name + ': ' + oldScore + ' → ' + score + ' points');
 }
 
 /* LEADERBOARD */
@@ -989,10 +918,10 @@ function renderUpdate(t) {
   return `
     <div style="margin-bottom:18px">
       <div class="kicker" style="margin-bottom:4px">
-        Manual score entry
+        Manual score management
       </div>
       <h2>Update points</h2>
-      <p>Select a team, enter its match score and update the total.</p>
+      <p>Select a team to add points or correct its existing score.</p>
     </div>
 
     ${
@@ -1030,25 +959,22 @@ function renderUpdate(t) {
             expandedTeam === x.id ? 'open' : ''
           }">
 
-            <label for="scoreInput-${x.id}">
-              Enter match score
-            </label>
+            <!-- ADD POINTS -->
+
+            <div class="edit-heading">Add match points</div>
+
+            <label for="addScore-${x.id}">Enter points to add</label>
 
             <input
-              id="scoreInput-${x.id}"
+              id="addScore-${x.id}"
               class="score-input"
               type="number"
               inputmode="decimal"
               min="0"
               step="any"
               placeholder="Enter points"
-              autocomplete="off"
               onkeydown="if(event.key === 'Enter'){event.preventDefault();updateTeam('${x.id}');}"
             >
-
-            <p class="hint">
-              Current total: ${Number(x.total || 0)} points
-            </p>
 
             <button
               type="button"
@@ -1057,6 +983,45 @@ function renderUpdate(t) {
             >
               Update Points
             </button>
+
+            <div class="hint">
+              Current total: ${Number(x.total || 0)} points
+            </div>
+
+            <hr class="action-divider">
+
+            <!-- EDIT EXISTING TOTAL -->
+
+            <div class="edit-heading">Correct existing score</div>
+
+            <p>
+              Replace the team's total with the correct score.
+            </p>
+
+            <label for="editScore-${x.id}">New total score</label>
+
+            <input
+              id="editScore-${x.id}"
+              class="score-input"
+              type="number"
+              inputmode="decimal"
+              min="0"
+              step="any"
+              value="${Number(x.total || 0)}"
+              onkeydown="if(event.key === 'Enter'){event.preventDefault();editTeamScore('${x.id}');}"
+            >
+
+            <button
+              type="button"
+              class="secondary full mt"
+              onclick="editTeamScore('${x.id}')"
+            >
+              Save Corrected Score
+            </button>
+
+            <p class="hint">
+              This replaces the existing total; it does not add points.
+            </p>
 
           </div>
         </section>
@@ -1159,7 +1124,6 @@ document.getElementById('backHome').addEventListener(
 /* INITIALIZE */
 
 render();
-
 </script>
 </body>
 </html>
