@@ -3,1127 +3,901 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0a0c12">
-<title>ANG Esports Tournament Manager</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ANG Esports | Tournament Manager</title>
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
 <style>
 :root {
-  --bg:#0a0c12;
-  --bg2:#0f121a;
-  --panel:#141824;
-  --panel2:#1b2030;
-  --line:#262c3e;
-  --line2:#343b52;
-  --gold:#f2b632;
-  --gold2:#ffd36e;
-  --red:#e4313f;
-  --text:#eef0f6;
-  --muted:#8e95ab;
-  --green:#35d39a;
-  --display:"Barlow Condensed","Arial Narrow",Impact,sans-serif;
-  --body:Inter,system-ui,sans-serif;
+  --bg: #090b10;
+  --panel: #11151e;
+  --panel2: #171c27;
+  --gold: #f5bd45;
+  --red: #ed4141;
+  --text: #f4f5f7;
+  --muted: #89909e;
+  --border: #252b38;
 }
 
-* {
-  box-sizing:border-box;
-  -webkit-tap-highlight-color:transparent;
-}
-
-html { scroll-behavior:smooth; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
 
 body {
-  margin:0;
-  background:var(--bg);
-  color:var(--text);
-  font:15px/1.5 var(--body);
-  background-image:
-    radial-gradient(900px 420px at 85% -10%,#f2b6321a,transparent 60%),
-    radial-gradient(700px 380px at -10% 0%,#e4313f14,transparent 60%);
-  background-attachment:fixed;
-  padding-bottom:calc(84px + env(safe-area-inset-bottom));
+  background: var(--bg);
+  color: var(--text);
+  font-family: Inter, sans-serif;
+  min-height: 100vh;
 }
 
-h1,h2,h3 {
-  font-family:var(--display);
-  margin:0;
-  letter-spacing:.5px;
-  text-transform:uppercase;
-  line-height:1.05;
+button, input { font: inherit; }
+button { cursor: pointer; }
+
+.app {
+  max-width: 900px;
+  margin: auto;
+  padding: 22px 18px 100px;
 }
-
-h1 { font-size:clamp(40px,9vw,60px);font-weight:800; }
-h2 { font-size:30px;font-weight:700; }
-h3 { font-size:21px;font-weight:700; }
-
-p { color:var(--muted);margin:6px 0 0; }
-.muted { color:var(--muted);font-size:13px; }
-.gold { color:var(--gold); }
 
 header {
-  position:sticky;
-  top:0;
-  z-index:10;
-  background:#0a0c12eb;
-  backdrop-filter:blur(10px);
-  border-bottom:1px solid var(--line);
-  padding:calc(10px + env(safe-area-inset-top)) 18px 10px;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
 }
-
-header::after {
-  content:"";
-  position:absolute;
-  left:0;
-  bottom:-1px;
-  height:2px;
-  width:100%;
-  background:linear-gradient(90deg,var(--red),var(--gold) 45%,transparent);
-}
-
-.brand { display:flex;align-items:center;gap:11px; }
 
 .logo {
-  width:38px;
-  height:38px;
-  display:grid;
-  place-items:center;
-  background:linear-gradient(135deg,var(--gold),#b8861a);
-  color:#14100a;
-  font:800 19px var(--display);
-  clip-path:polygon(50% 0,100% 20%,100% 70%,50% 100%,0 70%,0 20%);
+  font-family: "Barlow Condensed", sans-serif;
+  font-size: 30px;
+  font-weight: 800;
+  letter-spacing: 1px;
 }
 
-.brand-name {
-  font:800 22px var(--display);
-  letter-spacing:2px;
-  line-height:1;
+.logo span { color: var(--gold); }
+
+.header-tag {
+  color: var(--muted);
+  font-size: 10px;
+  letter-spacing: 2px;
+  font-weight: 700;
 }
 
-.brand-name small {
-  display:block;
-  font:600 11px var(--body);
-  letter-spacing:2.5px;
-  color:var(--gold);
-  margin-top:3px;
+.page { display: none; }
+.page.active { display: block; }
+
+.heading {
+  font-family: "Barlow Condensed", sans-serif;
+  font-size: 34px;
+  text-transform: uppercase;
+  margin-bottom: 5px;
 }
 
-main { max-width:780px;margin:auto;padding:22px 16px; }
-
-.card {
-  background:linear-gradient(180deg,var(--panel),var(--bg2));
-  border:1px solid var(--line);
-  border-radius:14px;
-  padding:18px;
-  margin:0 0 16px;
+.subtitle {
+  color: var(--muted);
+  font-size: 13px;
+  margin-bottom: 24px;
 }
 
-.card-head {
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:10px;
-  margin-bottom:14px;
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 13px;
+  padding: 19px;
+  margin-bottom: 17px;
 }
 
-.hero {
-  position:relative;
-  overflow:hidden;
-  padding:30px 22px;
-  border-color:#5a4616;
-  background:
-    linear-gradient(120deg,#0a0c12e6 30%,#0a0c1280),
-    repeating-linear-gradient(115deg,#ffffff06 0 2px,transparent 2px 14px),
-    var(--panel);
-}
-
-.hero::before {
-  content:"";
-  position:absolute;
-  right:-60px;
-  top:-60px;
-  width:240px;
-  height:240px;
-  background:radial-gradient(circle,#f2b63240,transparent 65%);
-}
-
-.hero::after {
-  content:"";
-  position:absolute;
-  left:0;
-  top:0;
-  bottom:0;
-  width:4px;
-  background:linear-gradient(var(--gold),var(--red));
-}
-
-.hero p { max-width:460px;font-size:15px;position:relative; }
-.hero h1 { position:relative; }
-
-.kicker {
-  color:var(--gold);
-  font-weight:700;
-  letter-spacing:2px;
-  font-size:12px;
-  text-transform:uppercase;
-  margin-bottom:8px;
-}
-
-label {
-  display:block;
-  color:var(--muted);
-  font-size:13px;
-  font-weight:500;
-  margin:14px 0 6px;
+.panel-title {
+  font-size: 13px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 16px;
 }
 
 input {
-  width:100%;
-  min-height:48px;
-  border:1px solid var(--line2);
-  border-radius:10px;
-  background:#0d1019;
-  color:var(--text);
-  padding:0 14px;
-  font:inherit;
-  outline:none;
+  width: 100%;
+  background: #0b0e15;
+  border: 1px solid var(--border);
+  color: white;
+  padding: 13px 14px;
+  border-radius: 8px;
+  outline: none;
+  margin-bottom: 12px;
 }
 
-input::placeholder { color:#5d647a; }
+input:focus { border-color: var(--gold); }
 
-input:focus {
-  border-color:var(--gold);
-  box-shadow:0 0 0 3px #f2b63222;
+.btn {
+  border: none;
+  border-radius: 8px;
+  padding: 12px 17px;
+  font-weight: 800;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: .5px;
 }
 
-button {
-  border:0;
-  border-radius:10px;
-  min-height:46px;
-  padding:0 18px;
-  font:700 14px var(--body);
-  letter-spacing:.3px;
-  cursor:pointer;
-  background:linear-gradient(180deg,var(--gold2),var(--gold));
-  color:#16110a;
-  transition:transform .1s,filter .15s;
+.btn-primary {
+  background: var(--gold);
+  color: #17120a;
 }
 
-button:active { transform:scale(.98); }
-button:hover { filter:brightness(1.07); }
-
-button.secondary {
-  background:var(--panel2);
-  border:1px solid var(--line2);
-  color:var(--text);
+.btn-secondary {
+  background: var(--panel2);
+  color: white;
+  border: 1px solid var(--border);
 }
 
-button.secondary:hover { border-color:var(--gold); }
-
-button.danger {
-  background:transparent;
-  border:1px solid #6b2630;
-  color:#ff7b88;
+.btn-danger {
+  background: #351719;
+  color: #ff7777;
+  border: 1px solid #63292d;
 }
 
-button.sm { min-height:38px;padding:0 14px;font-size:13px; }
-button:disabled { opacity:.45;cursor:not-allowed; }
+.btn-full { width: 100%; }
 
-.full { width:100%; }
-.mt { margin-top:18px; }
-
-.row { display:flex;gap:8px;align-items:center; }
-
-.pill {
-  display:inline-flex;
-  align-items:center;
-  gap:6px;
-  border-radius:20px;
-  padding:5px 12px;
-  background:#35d39a18;
-  color:var(--green);
-  font-size:12px;
-  font-weight:700;
-  white-space:nowrap;
+.tournament-card {
+  background: linear-gradient(120deg, #1c2029, #11151e);
+  border: 1px solid #3a3030;
+  border-left: 4px solid var(--gold);
+  border-radius: 12px;
+  padding: 20px;
+  margin-bottom: 20px;
 }
 
-.pill::before {
-  content:"";
-  width:6px;
-  height:6px;
-  border-radius:50%;
-  background:currentColor;
+.tournament-name {
+  font-family: "Barlow Condensed", sans-serif;
+  font-size: 28px;
+  font-weight: 700;
+  text-transform: uppercase;
 }
 
-.tag {
-  display:inline-block;
-  font:700 12px var(--display);
-  letter-spacing:1px;
-  border:1px solid #7a6020;
-  background:#f2b6321a;
-  color:var(--gold);
-  border-radius:5px;
-  padding:1px 7px;
-  margin-left:8px;
-  vertical-align:2px;
+.tournament-meta {
+  color: var(--muted);
+  font-size: 11px;
+  margin-top: 7px;
 }
 
-.item {
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:12px;
-  padding:14px 0;
-  border-bottom:1px solid var(--line);
+.stats {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  margin-top: 18px;
 }
 
-.item:last-child { border-bottom:0;padding-bottom:0; }
-.item:first-child { padding-top:0; }
-.item b { font-size:16px;overflow-wrap:anywhere; }
-
-.avatar {
-  width:42px;
-  height:42px;
-  flex:0 0 42px;
-  border-radius:10px;
-  background:var(--panel2);
-  border:1px solid var(--line2);
-  display:grid;
-  place-items:center;
-  font:700 16px var(--display);
-  color:var(--gold);
+.stat {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  padding: 15px;
+  border-radius: 10px;
 }
 
-.who { display:flex;align-items:center;gap:12px;min-width:0; }
-
-.stats { display:flex;gap:16px;margin-top:4px; }
-.stats span { font-size:13px;color:var(--muted); }
-.stats strong { color:var(--text); }
-
-.team-card { padding:0;overflow:hidden; }
-.team-card.open { border-color:#6b551a; }
-
-.team-top {
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:12px;
-  padding:16px 18px;
+.stat strong {
+  display: block;
+  font-size: 23px;
+  color: var(--gold);
 }
 
-.expand {
-  display:none;
-  padding:16px 18px 18px;
-  border-top:1px solid var(--line);
-  background:#0c0f17;
+.stat small {
+  color: var(--muted);
+  font-size: 10px;
+  text-transform: uppercase;
 }
 
-.expand.open { display:block; }
-
-.score-input {
-  font-size:20px;
-  font-weight:700;
-  text-align:center;
-  min-height:58px;
+.team-list {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
 }
 
-.action-divider {
-  border:0;
-  border-top:1px solid var(--line);
-  margin:20px 0;
+.team-row {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  transition: .2s;
 }
 
-.edit-heading {
-  color:var(--gold);
-  font:700 16px var(--display);
-  letter-spacing:1px;
-  text-transform:uppercase;
+.team-row.selected {
+  border-color: var(--gold);
+  background: #191a1b;
 }
 
-.hint {
-  font-size:13px;
-  color:var(--muted);
-  margin:10px 0 0;
-  text-align:center;
+.team-info {
+  min-width: 0;
+  flex: 1;
 }
 
-.board-row {
-  display:grid;
-  grid-template-columns:44px 1fr auto;
-  align-items:center;
-  gap:14px;
-  padding:14px 16px;
-  border:1px solid var(--line);
-  border-radius:12px;
-  background:var(--panel);
-  margin-bottom:8px;
-  overflow:hidden;
+.team-name {
+  font-size: 14px;
+  font-weight: 800;
+  overflow-wrap: anywhere;
 }
 
-.board-row .rank {
-  width:44px;
-  height:44px;
-  border-radius:10px;
-  display:grid;
-  place-items:center;
-  font:800 24px var(--display);
-  background:var(--panel2);
-  color:var(--muted);
+.team-tag {
+  color: var(--muted);
+  font-size: 10px;
+  margin-top: 5px;
 }
 
-.board-row .name { font-weight:700;font-size:16px;overflow-wrap:anywhere; }
-
-.board-row .pts {
-  text-align:right;
-  font:800 30px/1 var(--display);
-  color:var(--text);
+.team-points {
+  color: var(--gold);
+  font-size: 17px;
+  font-weight: 800;
+  white-space: nowrap;
 }
 
-.board-row.r1 {
-  border-color:#8a6a1c;
-  background:linear-gradient(90deg,#f2b63222,var(--panel) 70%);
+.team-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
 }
 
-.board-row.r1 .rank {
-  background:linear-gradient(135deg,var(--gold2),var(--gold));
-  color:#14100a;
+.delete-btn {
+  border: none;
+  color: #ff7777;
+  background: transparent;
+  font-size: 16px;
+  padding: 5px;
 }
 
-.board-row.r1 .pts { color:var(--gold2); }
-.board-row.r2 .rank { background:#c9ced9;color:#14161c; }
-.board-row.r3 .rank { background:#c98a52;color:#1a1008; }
-.board-row.r2,.board-row.r3 { border-color:var(--line2); }
-
-.board-row .pts small {
-  display:block;
-  font:600 11px var(--body);
-  letter-spacing:1.5px;
-  color:var(--muted);
-  margin-top:3px;
+.edit-btn {
+  background: #292516;
+  color: var(--gold);
+  border: 1px solid #574722;
+  border-radius: 7px;
+  width: 32px;
+  height: 32px;
+  font-size: 16px;
+  display: grid;
+  place-items: center;
 }
 
-.empty { text-align:center;padding:30px 12px;color:var(--muted); }
+.edit-btn:hover { background: #40351c; }
 
-.empty b {
-  display:block;
-  color:var(--text);
-  font-size:16px;
-  margin-bottom:4px;
+.selected-team {
+  border: 1px solid var(--gold);
+  background: #14171c;
+  border-radius: 11px;
+  padding: 16px;
+  margin-top: 16px;
 }
 
-nav {
-  position:fixed;
-  bottom:0;
-  left:0;
-  right:0;
-  z-index:10;
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  background:#0a0c12f2;
-  backdrop-filter:blur(12px);
-  border-top:1px solid var(--line);
-  padding-bottom:env(safe-area-inset-bottom);
+.selected-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
 }
 
-nav button {
-  background:transparent;
-  color:var(--muted);
-  border-radius:0;
-  min-height:64px;
-  padding:8px 2px;
-  font-size:12px;
-  font-weight:600;
-  position:relative;
+.selected-label {
+  color: var(--muted);
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 5px;
 }
 
-nav button svg {
-  display:block;
-  margin:0 auto 4px;
-  width:22px;
-  height:22px;
-  stroke:currentColor;
-  fill:none;
-  stroke-width:1.8;
-  stroke-linecap:round;
-  stroke-linejoin:round;
+.selected-name {
+  font-size: 16px;
+  font-weight: 800;
 }
 
-nav button.active { color:var(--gold); }
+.current-points {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
 
-nav button.active::before {
-  content:"";
-  position:absolute;
-  top:0;
-  left:25%;
-  right:25%;
-  height:3px;
-  border-radius:0 0 3px 3px;
-  background:var(--gold);
+.current-points strong {
+  color: var(--gold);
+  font-size: 23px;
+}
+
+.edit-area {
+  display: none;
+  margin-top: 15px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+}
+
+.edit-area.visible { display: block; }
+
+.edit-area input {
+  margin-bottom: 9px;
+}
+
+.edit-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.edit-actions button { flex: 1; }
+
+.leaderboard {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.leader-row {
+  display: grid;
+  grid-template-columns: 35px 1fr auto;
+  align-items: center;
+  gap: 12px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  padding: 13px;
+}
+
+.rank {
+  font-family: "Barlow Condensed", sans-serif;
+  font-size: 22px;
+  font-weight: 800;
+  color: var(--gold);
+}
+
+.leader-name {
+  font-size: 13px;
+  font-weight: 800;
+  overflow-wrap: anywhere;
+}
+
+.leader-points {
+  font-weight: 800;
+  color: var(--gold);
+  font-size: 15px;
+  white-space: nowrap;
+}
+
+.empty {
+  text-align: center;
+  padding: 35px 15px;
+  color: var(--muted);
+  font-size: 13px;
+  border: 1px dashed var(--border);
+  border-radius: 10px;
+}
+
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: rgba(12,15,22,.97);
+  border-top: 1px solid var(--border);
+  display: none;
+  justify-content: center;
+  z-index: 10;
+  padding: 9px 8px calc(9px + env(safe-area-inset-bottom));
+  backdrop-filter: blur(12px);
+}
+
+.nav-inner {
+  width: 100%;
+  max-width: 600px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 5px;
+}
+
+.nav-btn {
+  background: transparent;
+  color: var(--muted);
+  border: none;
+  padding: 9px 4px;
+  border-radius: 8px;
+  font-size: 10px;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.nav-btn span {
+  display: block;
+  font-size: 18px;
+  margin-bottom: 4px;
+}
+
+.nav-btn.active {
+  color: var(--gold);
+  background: #282316;
 }
 
 .toast {
-  position:fixed;
-  bottom:92px;
-  left:50%;
-  transform:translateX(-50%);
-  z-index:20;
-  background:var(--panel2);
-  border:1px solid var(--gold);
-  border-radius:10px;
-  padding:12px 18px;
-  max-width:90%;
-  box-shadow:0 10px 40px #000a;
-  font-weight:500;
-  font-size:14px;
+  position: fixed;
+  bottom: 85px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--gold);
+  color: #17120a;
+  padding: 11px 18px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 800;
+  display: none;
+  z-index: 20;
+  box-shadow: 0 5px 20px #0008;
 }
 
-@media(min-width:640px) {
-  main { padding:30px 22px; }
-  .hero { padding:40px 34px; }
+@media (min-width: 650px) {
+  .app { padding-top: 30px; }
+  .stats { grid-template-columns: repeat(2, 1fr); }
 }
 
-@media(prefers-reduced-motion:reduce) {
-  * { transition:none!important;scroll-behavior:auto!important; }
+@media (max-width: 600px) {
+  .app { padding: 18px 14px 100px; }
+  .bottom-nav { display: flex; }
+  .heading { font-size: 30px; }
+  .panel { padding: 15px; }
 }
 </style>
 </head>
 
 <body>
+<div class="app">
 
 <header>
-  <div class="brand">
-    <div class="logo">A</div>
-    <div class="brand-name">
-      ANG ESPORTS
-      <small>TOURNAMENT MANAGER</small>
-    </div>
-  </div>
-  <button class="secondary sm" id="backHome" style="display:none">
-    All tournaments
-  </button>
+  <div class="logo">ANG<span>ESPORTS</span></div>
+  <div class="header-tag">TOURNAMENT MANAGER</div>
 </header>
 
-<main id="app"></main>
+<!-- HOME -->
+<section id="homePage" class="page active">
+  <div class="heading">Tournament Manager</div>
+  <p class="subtitle">Manage your Free Fire tournaments in one place.</p>
 
-<nav id="nav" hidden>
-  <button data-page="teams">
-    <svg viewBox="0 0 24 24">
-      <circle cx="9" cy="8" r="3.5"/>
-      <path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/>
-      <path d="M16 4.8a3.5 3.5 0 010 6.4M18 14.3c2.2.7 3.5 2.6 3.5 5.7"/>
-    </svg>
-    Teams
-  </button>
+  <div id="activeTournament"></div>
 
-  <button data-page="update">
-    <svg viewBox="0 0 24 24">
-      <circle cx="12" cy="12" r="8.5"/>
-      <circle cx="12" cy="12" r="3.5"/>
-      <path d="M12 1.5v4M12 18.5v4M1.5 12h4M18.5 12h4"/>
-    </svg>
-    Update points
-  </button>
+  <div class="panel">
+    <div class="panel-title">Register New Tournament</div>
+    <input id="tournamentInput" type="text" placeholder="Enter tournament name">
+    <button class="btn btn-primary btn-full" onclick="createTournament()">Create Tournament</button>
+  </div>
 
-  <button data-page="table">
-    <svg viewBox="0 0 24 24">
-      <path d="M7 4h10v5a5 5 0 01-10 0V4z"/>
-      <path d="M7 6H4v2a3 3 0 003 3M17 6h3v2a3 3 0 01-3 3M12 14v4M8 21h8M9.5 18h5"/>
-    </svg>
-    Points table
-  </button>
+  <div class="panel">
+    <div class="panel-title">Tournament Overview</div>
+    <div class="stats">
+      <div class="stat">
+        <strong id="homeTeams">0</strong>
+        <small>Registered Teams</small>
+      </div>
+      <div class="stat">
+        <strong id="homePoints">0</strong>
+        <small>Total Points</small>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TEAMS -->
+<section id="teamsPage" class="page">
+  <div class="heading">Teams</div>
+  <p class="subtitle">Register and manage tournament teams.</p>
+
+  <div class="panel">
+    <div class="panel-title">Add New Team</div>
+    <input id="teamNameInput" type="text" placeholder="Team name">
+    <input id="teamTagInput" type="text" placeholder="Team tag (optional)">
+    <button class="btn btn-primary btn-full" onclick="addTeam()">Add Team</button>
+  </div>
+
+  <div class="panel">
+    <div class="panel-title">Registered Teams</div>
+    <div id="teamsList" class="team-list"></div>
+  </div>
+</section>
+
+<!-- UPDATE POINTS -->
+<section id="updatePage" class="page">
+  <div class="heading">Update Points</div>
+  <p class="subtitle">Select a team and edit its existing points.</p>
+
+  <div class="panel">
+    <div class="panel-title">Select Team</div>
+    <div id="updateTeams" class="team-list"></div>
+  </div>
+
+  <div id="selectedTeamArea"></div>
+</section>
+
+<!-- POINTS TABLE -->
+<section id="tablePage" class="page">
+  <div class="heading">Points Table</div>
+  <p class="subtitle">Live tournament standings.</p>
+
+  <div class="panel">
+    <div class="panel-title">Leaderboard</div>
+    <div id="leaderboard" class="leaderboard"></div>
+  </div>
+</section>
+
+</div>
+
+<!-- BOTTOM NAVIGATION -->
+<nav class="bottom-nav" id="bottomNav">
+  <div class="nav-inner">
+    <button class="nav-btn active" onclick="showPage('teams')">
+      <span>♟</span>Teams
+    </button>
+    <button class="nav-btn" onclick="showPage('update')">
+      <span>✎</span>Update Points
+    </button>
+    <button class="nav-btn" onclick="showPage('table')">
+      <span>☷</span>Points Table
+    </button>
+  </div>
 </nav>
 
-<div id="toast" class="toast" hidden></div>
+<div id="toast" class="toast"></div>
 
 <script>
-const DB_KEY = 'ang_esports_tournaments_v2';
+const DB_KEY = "ang_esports_tournaments_v2";
 
-let db = loadDB();
-let activeId = null;
-let page = 'home';
-let expandedTeam = null;
-let toastTimer = null;
+let db = JSON.parse(localStorage.getItem(DB_KEY)) || {
+  tournaments: [],
+  activeTournamentId: null
+};
 
-/* DATABASE */
-
-function loadDB() {
-  try {
-    const data = JSON.parse(localStorage.getItem(DB_KEY));
-    return Array.isArray(data) ? data : [];
-  } catch(e) {
-    return [];
-  }
-}
+let selectedTeamId = null;
+let editingPoints = false;
 
 function saveDB() {
   localStorage.setItem(DB_KEY, JSON.stringify(db));
 }
 
-function uid() {
-  return 'T' + Date.now().toString(36) +
-    Math.random().toString(36).slice(2,6);
-}
-
 function tournament() {
-  return db.find(t => t.id === activeId);
+  return db.tournaments.find(
+    t => t.id === db.activeTournamentId
+  );
 }
 
-function esc(s) {
-  return String(s).replace(/[&<>"']/g, c => ({
-    '&':'&amp;',
-    '<':'&lt;',
-    '>':'&gt;',
-    '"':'&quot;',
-    "'":'&#39;'
-  }[c]));
+function toast(message) {
+  const el = document.getElementById("toast");
+  el.textContent = message;
+  el.style.display = "block";
+
+  clearTimeout(window.toastTimer);
+  window.toastTimer = setTimeout(() => {
+    el.style.display = "none";
+  }, 2200);
 }
-
-/* NOTIFICATIONS */
-
-function toast(msg) {
-  const el = document.getElementById('toast');
-  el.textContent = msg;
-  el.hidden = false;
-
-  clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => el.hidden = true, 2300);
-}
-
-/* NAVIGATION */
-
-function go(p) {
-  page = p;
-  expandedTeam = null;
-  render();
-  window.scrollTo(0,0);
-}
-
-function openTournament(id) {
-  activeId = id;
-  go('teams');
-}
-
-function backToHome() {
-  activeId = null;
-  go('home');
-}
-
-/* TOURNAMENT MANAGEMENT */
 
 function createTournament() {
-  const name = document.getElementById('newName').value.trim();
-  const date = document.getElementById('newDate').value;
+  const input = document.getElementById("tournamentInput");
+  const name = input.value.trim();
 
-  if(!name) return toast('Enter a tournament name');
+  if (!name) {
+    toast("Enter tournament name");
+    return;
+  }
 
-  const t = {
-    id:uid(),
+  const newTournament = {
+    id: Date.now().toString(),
     name,
-    date,
-    teams:[],
-    created:Date.now()
+    teams: []
   };
 
-  db.unshift(t);
+  db.tournaments.push(newTournament);
+  db.activeTournamentId = newTournament.id;
+
+  selectedTeamId = null;
   saveDB();
-  activeId = t.id;
-  go('teams');
+  input.value = "";
+
+  renderAll();
+  toast("Tournament created");
+  showPage("teams");
 }
-
-function deleteTournament(id) {
-  if(!confirm('Delete this tournament and all its data?')) return;
-
-  db = db.filter(t => t.id !== id);
-  saveDB();
-
-  if(activeId === id) activeId = null;
-
-  go('home');
-}
-
-/* TEAM MANAGEMENT */
 
 function addTeam() {
   const t = tournament();
 
-  const name = document.getElementById('teamName').value.trim();
-  const tag = document.getElementById('teamTag').value.trim().toUpperCase();
-
-  if(!name || tag.length < 2 || tag.length > 5) {
-    return toast('Enter a team name and a 2–5 character tag');
-  }
-
-  if(t.teams.some(x =>
-    x.name.toLowerCase() === name.toLowerCase() ||
-    x.tag === tag
-  )) {
-    return toast('Team name or tag already exists');
-  }
-
-  t.teams.push({
-    id:uid(),
-    name,
-    tag,
-    total:0,
-    updates:0
-  });
-
-  saveDB();
-  render();
-  toast('Team registered successfully');
-}
-
-function removeTeam(id) {
-  if(!confirm('Remove this team?')) return;
-
-  const t = tournament();
-  t.teams = t.teams.filter(x => x.id !== id);
-
-  saveDB();
-  render();
-}
-
-/* SELECT TEAM */
-
-function toggleTeam(id) {
-  expandedTeam = expandedTeam === id ? null : id;
-  render();
-}
-
-/* COMMON SCORE VALIDATION */
-
-function readScore(input) {
-  if(!input || input.value.trim() === '') {
-    toast('Please enter a score');
-    if(input) input.focus();
-    return null;
-  }
-
-  const score = Number(input.value);
-
-  if(!Number.isFinite(score) || score < 0) {
-    toast('Please enter a valid score');
-    input.focus();
-    return null;
-  }
-
-  return score;
-}
-
-/* ADD POINTS */
-
-function updateTeam(id) {
-  const t = tournament();
-  const team = t.teams.find(x => x.id === id);
-
-  if(!team) return;
-
-  const input = document.getElementById('addScore-' + id);
-  const score = readScore(input);
-
-  if(score === null) return;
-
-  team.total = Number(team.total || 0) + score;
-  team.updates = Number(team.updates || 0) + 1;
-
-  saveDB();
-  expandedTeam = null;
-  render();
-
-  toast('+' + score + ' points added to ' + team.name);
-}
-
-/* EDIT EXISTING TOTAL SCORE */
-
-function editTeamScore(id) {
-  const t = tournament();
-  const team = t.teams.find(x => x.id === id);
-
-  if(!team) return;
-
-  const input = document.getElementById('editScore-' + id);
-  const score = readScore(input);
-
-  if(score === null) return;
-
-  const oldScore = Number(team.total || 0);
-
-  team.total = score;
-
-  saveDB();
-  expandedTeam = null;
-  render();
-
-  toast(team.name + ': ' + oldScore + ' → ' + score + ' points');
-}
-
-/* LEADERBOARD */
-
-function standings() {
-  return [...tournament().teams].sort((a,b) =>
-    Number(b.total || 0) - Number(a.total || 0) ||
-    a.name.localeCompare(b.name)
-  );
-}
-
-/* HOME PAGE */
-
-function renderHome() {
-  document.getElementById('nav').hidden = true;
-  document.getElementById('backHome').style.display = 'none';
-
-  return `
-    <section class="card hero">
-      <div class="kicker">Official tournament platform</div>
-      <h1>Run your<br><span class="gold">tournament.</span></h1>
-      <p>
-        Create tournaments, register teams, update match scores
-        and manage your live leaderboard.
-      </p>
-    </section>
-
-    <section class="card">
-      <div class="card-head">
-        <h2>Create tournament</h2>
-      </div>
-
-      <label for="newName" style="margin-top:0">Tournament name</label>
-      <input id="newName" maxlength="60"
-        placeholder="e.g. ANG Championship Season 1">
-
-      <label for="newDate">Tournament date (optional)</label>
-      <input id="newDate" type="date">
-
-      <button class="full mt" onclick="createTournament()">
-        Create tournament
-      </button>
-    </section>
-
-    <section class="card">
-      <div class="card-head">
-        <h2>Your tournaments</h2>
-        <span class="pill">${db.length} saved</span>
-      </div>
-
-      ${
-        db.length
-        ? db.map(t => `
-          <div class="item">
-            <div style="min-width:0">
-              <b>${esc(t.name)}</b>
-              <div class="muted">
-                ${t.date ? esc(t.date) : 'Date not set'}
-                · ${t.teams.length} teams
-              </div>
-            </div>
-
-            <div class="row" style="flex:0 0 auto">
-              <button class="secondary sm"
-                onclick="openTournament('${t.id}')">
-                Open
-              </button>
-
-              <button class="danger sm"
-                onclick="deleteTournament('${t.id}')">
-                Delete
-              </button>
-            </div>
-          </div>
-        `).join('')
-        : `
-          <div class="empty">
-            <b>No tournaments yet</b>
-            Create your first tournament above to get started.
-          </div>
-        `
-      }
-    </section>
-  `;
-}
-
-/* TEAMS PAGE */
-
-function renderTeams(t) {
-  return `
-    <div class="card-head" style="margin-bottom:18px">
-      <div>
-        <div class="kicker" style="margin-bottom:4px">Tournament</div>
-        <h2>${esc(t.name)}</h2>
-      </div>
-      <span class="pill">${t.teams.length} teams</span>
-    </div>
-
-    <section class="card">
-      <div class="card-head" style="margin-bottom:0">
-        <h3>Register a team</h3>
-      </div>
-
-      <label for="teamName">Team name</label>
-      <input id="teamName" maxlength="30" placeholder="Enter team name">
-
-      <label for="teamTag">Team tag (2–5 characters)</label>
-      <input id="teamTag" maxlength="5" placeholder="e.g. ANG">
-
-      <button class="full mt" onclick="addTeam()">Add team</button>
-    </section>
-
-    <section class="card">
-      <div class="card-head">
-        <h3>Registered teams</h3>
-      </div>
-
-      ${
-        t.teams.length
-        ? t.teams.map(x => `
-          <div class="item">
-            <div class="who">
-              <div class="avatar">${esc(x.tag.slice(0,3))}</div>
-              <div style="min-width:0">
-                <b>${esc(x.name)}</b>
-                <span class="tag">${esc(x.tag)}</span>
-                <div class="stats">
-                  <span><strong>${Number(x.total || 0)}</strong> pts</span>
-                  <span><strong>${Number(x.updates || 0)}</strong> updates</span>
-                </div>
-              </div>
-            </div>
-
-            <button class="danger sm"
-              onclick="removeTeam('${x.id}')">
-              Remove
-            </button>
-          </div>
-        `).join('')
-        : `
-          <div class="empty">
-            <b>No teams registered</b>
-            Add your first team using the form above.
-          </div>
-        `
-      }
-    </section>
-  `;
-}
-
-/* UPDATE POINTS PAGE */
-
-function renderUpdate(t) {
-  return `
-    <div style="margin-bottom:18px">
-      <div class="kicker" style="margin-bottom:4px">
-        Manual score management
-      </div>
-      <h2>Update points</h2>
-      <p>Select a team to add points or correct its existing score.</p>
-    </div>
-
-    ${
-      t.teams.length
-      ? t.teams.map(x => `
-        <section class="card team-card ${
-          expandedTeam === x.id ? 'open' : ''
-        }">
-
-          <div class="team-top">
-            <div class="who">
-              <div class="avatar">${esc(x.tag.slice(0,3))}</div>
-
-              <div style="min-width:0">
-                <b style="overflow-wrap:anywhere">${esc(x.name)}</b>
-                <span class="tag">${esc(x.tag)}</span>
-                <div class="stats">
-                  <span>
-                    <strong>${Number(x.total || 0)}</strong> pts
-                  </span>
-                </div>
-              </div>
-            </div>
-
-            <button
-              type="button"
-              class="${expandedTeam === x.id ? 'secondary' : ''} sm"
-              onclick="toggleTeam('${x.id}')"
-            >
-              ${expandedTeam === x.id ? 'Close' : 'Select team'}
-            </button>
-          </div>
-
-          <div class="expand ${
-            expandedTeam === x.id ? 'open' : ''
-          }">
-
-            <!-- ADD POINTS -->
-
-            <div class="edit-heading">Add match points</div>
-
-            <label for="addScore-${x.id}">Enter points to add</label>
-
-            <input
-              id="addScore-${x.id}"
-              class="score-input"
-              type="number"
-              inputmode="decimal"
-              min="0"
-              step="any"
-              placeholder="Enter points"
-              onkeydown="if(event.key === 'Enter'){event.preventDefault();updateTeam('${x.id}');}"
-            >
-
-            <button
-              type="button"
-              class="full mt"
-              onclick="updateTeam('${x.id}')"
-            >
-              Update Points
-            </button>
-
-            <div class="hint">
-              Current total: ${Number(x.total || 0)} points
-            </div>
-
-            <hr class="action-divider">
-
-            <!-- EDIT EXISTING TOTAL -->
-
-            <div class="edit-heading">Correct existing score</div>
-
-            <p>
-              Replace the team's total with the correct score.
-            </p>
-
-            <label for="editScore-${x.id}">New total score</label>
-
-            <input
-              id="editScore-${x.id}"
-              class="score-input"
-              type="number"
-              inputmode="decimal"
-              min="0"
-              step="any"
-              value="${Number(x.total || 0)}"
-              onkeydown="if(event.key === 'Enter'){event.preventDefault();editTeamScore('${x.id}');}"
-            >
-
-            <button
-              type="button"
-              class="secondary full mt"
-              onclick="editTeamScore('${x.id}')"
-            >
-              Save Corrected Score
-            </button>
-
-            <p class="hint">
-              This replaces the existing total; it does not add points.
-            </p>
-
-          </div>
-        </section>
-      `).join('')
-      : `
-        <div class="card empty">
-          <b>No teams yet</b>
-          Add teams first to start updating points.
-        </div>
-      `
-    }
-  `;
-}
-
-/* POINTS TABLE PAGE */
-
-function renderTable(t) {
-  const list = standings();
-
-  return `
-    <div style="margin-bottom:18px">
-      <div class="kicker" style="margin-bottom:4px">Live leaderboard</div>
-      <h2>Points table</h2>
-      <p>
-        Teams are automatically ranked by their total accumulated scores.
-      </p>
-    </div>
-
-    ${
-      list.length
-      ? list.map((x,i) => `
-        <div class="board-row ${i < 3 ? 'r' + (i+1) : ''}">
-          <div class="rank">${i+1}</div>
-
-          <div style="min-width:0">
-            <div class="name">${esc(x.name)}</div>
-            <div class="muted">${esc(x.tag)}</div>
-          </div>
-
-          <div class="pts">
-            ${Number(x.total || 0)}
-            <small>PTS</small>
-          </div>
-        </div>
-      `).join('')
-      : `
-        <div class="card empty">
-          <b>No standings yet</b>
-          Your points table will appear here after you register teams.
-        </div>
-      `
-    }
-  `;
-}
-
-/* MAIN RENDER */
-
-function render() {
-  const app = document.getElementById('app');
-  const nav = document.getElementById('nav');
-  const back = document.getElementById('backHome');
-
-  if(page === 'home' || !tournament()) {
-    page = 'home';
-    nav.hidden = true;
-    back.style.display = 'none';
-    app.innerHTML = renderHome();
+  if (!t) {
+    toast("Create a tournament first");
     return;
   }
 
-  const t = tournament();
+  const nameInput = document.getElementById("teamNameInput");
+  const tagInput = document.getElementById("teamTagInput");
 
-  nav.hidden = false;
-  back.style.display = 'block';
+  const name = nameInput.value.trim();
+  const tag = tagInput.value.trim();
 
-  document.querySelectorAll('nav button').forEach(b => {
-    b.classList.toggle('active', b.dataset.page === page);
+  if (!name) {
+    toast("Enter team name");
+    return;
+  }
+
+  const duplicate = t.teams.some(
+    team => team.name.toLowerCase() === name.toLowerCase()
+  );
+
+  if (duplicate) {
+    toast("Team already exists");
+    return;
+  }
+
+  t.teams.push({
+    id: Date.now().toString(),
+    name,
+    tag,
+    total: 0
   });
 
-  if(page === 'teams') {
-    app.innerHTML = renderTeams(t);
-  } else if(page === 'update') {
-    app.innerHTML = renderUpdate(t);
-  } else if(page === 'table') {
-    app.innerHTML = renderTable(t);
+  nameInput.value = "";
+  tagInput.value = "";
+
+  saveDB();
+  renderAll();
+  toast("Team added successfully");
+}
+
+function deleteTeam(id) {
+  const t = tournament();
+  if (!t) return;
+
+  if (!confirm("Are you sure you want to remove this team?")) return;
+
+  t.teams = t.teams.filter(team => team.id !== id);
+
+  if (selectedTeamId === id) {
+    selectedTeamId = null;
+    editingPoints = false;
+  }
+
+  saveDB();
+  renderAll();
+  toast("Team removed");
+}
+
+function showPage(page) {
+  const pages = {
+    home: "homePage",
+    teams: "teamsPage",
+    update: "updatePage",
+    table: "tablePage"
+  };
+
+  Object.values(pages).forEach(id => {
+    document.getElementById(id).classList.remove("active");
+  });
+
+  document.getElementById(pages[page]).classList.add("active");
+
+  document.querySelectorAll(".nav-btn").forEach(btn => {
+    btn.classList.remove("active");
+  });
+
+  const index = {
+    teams: 0,
+    update: 1,
+    table: 2
+  }[page];
+
+  if (index !== undefined) {
+    document.querySelectorAll(".nav-btn")[index].classList.add("active");
+  }
+
+  renderAll();
+}
+
+function selectTeam(id) {
+  selectedTeamId = id;
+  editingPoints = false;
+  renderUpdate();
+}
+
+function toggleEdit() {
+  editingPoints = !editingPoints;
+  renderUpdate();
+
+  if (editingPoints) {
+    setTimeout(() => {
+      const input = document.getElementById("pointsInput");
+      if (input) {
+        input.focus();
+        input.select();
+      }
+    }, 30);
   }
 }
 
-/* EVENT LISTENERS */
+function savePoints(id) {
+  const t = tournament();
+  if (!t) return;
 
-document.querySelectorAll('nav button').forEach(b => {
-  b.addEventListener('click', () => go(b.dataset.page));
-});
+  const team = t.teams.find(team => team.id === id);
+  const input = document.getElementById("pointsInput");
 
-document.getElementById('backHome').addEventListener(
-  'click',
-  backToHome
-);
+  if (!team || !input) return;
 
-/* INITIALIZE */
+  const value = input.value.trim();
 
-render();
+  if (value === "" || !Number.isFinite(Number(value)) || Number(value) < 0) {
+    toast("Enter a valid points value");
+    input.focus();
+    return;
+  }
+
+  team.total = Number(value);
+
+  editingPoints = false;
+  saveDB();
+  renderAll();
+  toast("Points updated successfully");
+}
+
+function renderHome() {
+  const t = tournament();
+
+  const active = document.getElementById("activeTournament");
+
+  if (t) {
+    active.innerHTML = `
+      <div class="tournament-card">
+        <div class="header-tag">ACTIVE TOURNAMENT</div>
+        <div class="tournament-name">${escapeHTML(t.name)}</div>
+        <div class="tournament-meta">
+          ${t.teams.length} registered teams
+        </div>
+      </div>
+    `;
+  } else {
+    active.innerHTML = `
+      <div class="empty">No active tournament. Create one to get started.</div>
+    `;
+  }
+
+  document.getElementById("homeTeams").textContent =
+    t ? t.teams.length : 0;
+
+  document.getElementById("homePoints").textContent =
+    t ? t.teams.reduce((sum, team) => sum + Number(team.total || 0), 0) : 0;
+}
+
+function renderTeams() {
+  const container = document.getElementById("teamsList");
+  const t = tournament();
+
+  if (!t || !t.teams.length) {
+    container.innerHTML = `<div class="empty">No teams registered yet.</div>`;
+    return;
+  }
+
+  container.innerHTML = t.teams.map(team => `
+    <div class="team-row">
+      <div class="team-info">
+        <div class="team-name">${escapeHTML(team.name)}</div>
+        ${team.tag ? `<div class="team-tag">${escapeHTML(team.tag)}</div>` : ""}
+      </div>
+
+      <div class="team-actions">
+        <div class="team-points">${Number(team.total || 0)} PTS</div>
+        <button class="delete-btn" onclick="deleteTeam('${team.id}')" title="Remove team">✕</button>
+      </div>
+    </div>
+  `).join("");
+}
+
+function renderUpdate() {
+  const t = tournament();
+  const list = document.getElementById("updateTeams");
+  const area = document.getElementById("selectedTeamArea");
+
+  if (!t || !t.teams.length) {
+    list.innerHTML = `<div class="empty">Add teams to start updating points.</div>`;
+    area.innerHTML = "";
+    return;
+  }
+
+  list.innerHTML = t.teams.map(team => `
+    <div class="team-row ${selectedTeamId === team.id ? "selected" : ""}"
+         onclick="selectTeam('${team.id}')">
+
+      <div class="team-info">
+        <div class="team-name">${escapeHTML(team.name)}</div>
+        ${team.tag ? `<div class="team-tag">${escapeHTML(team.tag)}</div>` : ""}
+      </div>
+
+      <div class="team-actions">
+        <div class="team-points">${Number(team.total || 0)} PTS</div>
+      </div>
+    </div>
+  `).join("");
+
+  const team = t.teams.find(team => team.id === selectedTeamId);
+
+  if (!team) {
+    area.innerHTML = "";
+    return;
+  }
+
+  area.innerHTML = `
+    <div class="selected-team">
+      <div class="selected-top">
+        <div>
+          <div class="selected-label">Selected Team</div>
+          <div class="selected-name">${escapeHTML(team.name)}</div>
+        </div>
+
+        <div class="current-points">
+          <strong>${Number(team.total || 0)}</strong>
+          <button class="edit-btn"
+                  onclick="toggleEdit()"
+                  title="Edit points">✎</button>
+        </div>
+      </div>
+
+      <div class="edit-area ${editingPoints ? "visible" : ""}">
+        <div class="selected-label">Enter New Points Total</div>
+
+        <input
+          type="number"
+          id="pointsInput"
+          min="0"
+          step="1"
+          value="${Number(team.total || 0)}"
+          placeholder="Enter points"
+          onkeydown="if(event.key === 'Enter') savePoints('${team.id}')"
+        >
+
+        <div class="edit-actions">
+          <button class="btn btn-primary" onclick="savePoints('${team.id}')">
+            Update
+          </button>
+          <button class="btn btn-secondary" onclick="toggleEdit()">
+            Cancel
+          </button>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+function renderLeaderboard() {
+  const container = document.getElementById("leaderboard");
+  const t = tournament();
+
+  if (!t || !t.teams.length) {
+    container.innerHTML = `<div class="empty">No points available yet.</div>`;
+    return;
+  }
+
+  const sorted = [...t.teams].sort(
+    (a, b) => Number(b.total || 0) - Number(a.total || 0)
+  );
+
+  container.innerHTML = sorted.map((team, index) => `
+    <div class="leader-row">
+      <div class="rank">${index + 1}</div>
+      <div class="leader-name">${escapeHTML(team.name)}</div>
+      <div class="leader-points">${Number(team.total || 0)} PTS</div>
+    </div>
+  `).join("");
+}
+
+function escapeHTML(value) {
+  return String(value).replace(/[&<>"']/g, char => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#039;"
+  })[char]);
+}
+
+function renderAll() {
+  renderHome();
+  renderTeams();
+  renderUpdate();
+  renderLeaderboard();
+}
+
+renderAll();
 </script>
 </body>
 </html>
