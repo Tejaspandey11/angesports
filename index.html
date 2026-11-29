@@ -795,34 +795,42 @@ function toggleTeam(id) {
   render();
 }
 
+
 function updateTeam(id) {
   const t = tournament();
   const team = t.teams.find(x => x.id === id);
 
-  if(!team) return;
+  if (!team) return;
 
-  const input = document.getElementById('scoreInput');
+  const input = document.getElementById('scoreInput-' + id);
 
-  if(!input || input.value.trim() === '') {
+  if (!input) {
+    toast('Score input not found');
+    return;
+  }
+
+  const rawScore = input.value.trim();
+
+  if (rawScore === '') {
     toast('Please enter a score');
+    input.focus();
     return;
   }
 
-  const score = Number(input.value);
+  const score = parseFloat(rawScore);
 
-  if(!Number.isFinite(score) || score < 0) {
-    toast('Please enter a valid score');
+  if (isNaN(score) || !isFinite(score) || score < 0) {
+    toast('Invalid score');
+    input.focus();
     return;
   }
 
-  // Add match score to existing total
-  team.total = Number(team.total || 0) + score;
-  team.updates = Number(team.updates || 0) + 1;
+  team.total = (Number(team.total) || 0) + score;
+  team.updates = (Number(team.updates) || 0) + 1;
 
   saveDB();
 
   expandedTeam = null;
-
   render();
 
   toast('+' + score + ' points added to ' + team.name);
