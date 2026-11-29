@@ -199,7 +199,7 @@ main {
   margin-bottom:8px;
 }
 
-/* FORMS */
+/* INPUTS */
 
 label {
   display:block;
@@ -278,7 +278,7 @@ button.sm {
   align-items:center;
 }
 
-/* PILLS */
+/* TAGS */
 
 .pill {
   display:inline-flex;
@@ -496,7 +496,7 @@ button.sm {
   margin-bottom:4px;
 }
 
-/* BOTTOM NAV */
+/* NAVIGATION */
 
 nav {
   position:fixed;
@@ -549,9 +549,6 @@ nav button.active::before {
   border-radius:0 0 3px 3px;
   background:var(--gold);
 }
-
-nav button:hover { filter:none;color:var(--text); }
-nav button.active:hover { color:var(--gold); }
 
 /* TOAST */
 
@@ -715,9 +712,7 @@ function createTournament() {
   const name = document.getElementById('newName').value.trim();
   const date = document.getElementById('newDate').value;
 
-  if(!name) {
-    return toast('Enter a tournament name');
-  }
+  if(!name) return toast('Enter a tournament name');
 
   const t = {
     id:uid(),
@@ -781,7 +776,6 @@ function removeTeam(id) {
   if(!confirm('Remove this team?')) return;
 
   const t = tournament();
-
   t.teams = t.teams.filter(x => x.id !== id);
 
   saveDB();
@@ -795,42 +789,47 @@ function toggleTeam(id) {
   render();
 }
 
-
 function updateTeam(id) {
   const t = tournament();
   const team = t.teams.find(x => x.id === id);
 
-  if (!team) return;
+  if(!team) {
+    toast('Team not found');
+    return;
+  }
 
+  // Find this exact team's input.
   const input = document.getElementById('scoreInput-' + id);
 
-  if (!input) {
+  if(!input) {
     toast('Score input not found');
     return;
   }
 
   const rawScore = input.value.trim();
 
-  if (rawScore === '') {
+  if(rawScore === '') {
     toast('Please enter a score');
     input.focus();
     return;
   }
 
-  const score = parseFloat(rawScore);
+  const score = Number(rawScore);
 
-  if (isNaN(score) || !isFinite(score) || score < 0) {
-    toast('Invalid score');
+  if(!Number.isFinite(score) || score < 0) {
+    toast('Please enter a valid score');
     input.focus();
     return;
   }
 
-  team.total = (Number(team.total) || 0) + score;
-  team.updates = (Number(team.updates) || 0) + 1;
+  // Add the match score to the cumulative total.
+  team.total = Number(team.total || 0) + score;
+  team.updates = Number(team.updates || 0) + 1;
 
   saveDB();
 
   expandedTeam = null;
+
   render();
 
   toast('+' + score + ' points added to ' + team.name);
@@ -993,10 +992,7 @@ function renderUpdate(t) {
         Manual score entry
       </div>
       <h2>Update points</h2>
-      <p>
-        Select a team, enter its match score and update
-        the cumulative points.
-      </p>
+      <p>Select a team, enter its match score and update the total.</p>
     </div>
 
     ${
@@ -1022,9 +1018,8 @@ function renderUpdate(t) {
             </div>
 
             <button
-              class="${
-                expandedTeam === x.id ? 'secondary' : ''
-              } sm"
+              type="button"
+              class="${expandedTeam === x.id ? 'secondary' : ''} sm"
               onclick="toggleTeam('${x.id}')"
             >
               ${expandedTeam === x.id ? 'Close' : 'Select team'}
@@ -1035,31 +1030,34 @@ function renderUpdate(t) {
             expandedTeam === x.id ? 'open' : ''
           }">
 
-            <form onsubmit="event.preventDefault(); updateTeam('${x.id}')">
+            <label for="scoreInput-${x.id}">
+              Enter match score
+            </label>
 
-              <label for="scoreInput">Enter match score</label>
+            <input
+              id="scoreInput-${x.id}"
+              class="score-input"
+              type="number"
+              inputmode="decimal"
+              min="0"
+              step="any"
+              placeholder="Enter points"
+              autocomplete="off"
+              onkeydown="if(event.key === 'Enter'){event.preventDefault();updateTeam('${x.id}');}"
+            >
 
-              <input
-                id="scoreInput"
-                class="score-input"
-                type="number"
-                inputmode="decimal"
-                min="0"
-                step="any"
-                placeholder="Enter points"
-                autocomplete="off"
-                required
-              >
+            <p class="hint">
+              Current total: ${Number(x.total || 0)} points
+            </p>
 
-              <p class="hint">
-                Current total: ${Number(x.total || 0)} points
-              </p>
+            <button
+              type="button"
+              class="full mt"
+              onclick="updateTeam('${x.id}')"
+            >
+              Update Points
+            </button>
 
-              <button type="submit" class="full mt">
-                Update Points
-              </button>
-
-            </form>
           </div>
         </section>
       `).join('')
@@ -1083,8 +1081,7 @@ function renderTable(t) {
       <div class="kicker" style="margin-bottom:4px">Live leaderboard</div>
       <h2>Points table</h2>
       <p>
-        Teams are automatically ranked by their total accumulated
-        match scores.
+        Teams are automatically ranked by their total accumulated scores.
       </p>
     </div>
 
