@@ -370,56 +370,7 @@ button.sm {
 
 .stats strong { color:var(--text); }
 
-/* COMPACT POINT EDITOR */
-
-.points-value {
-  color:var(--gold);
-  font:800 22px/1 var(--display);
-  white-space:nowrap;
-}
-
-.edit-points-btn {
-  min-width:36px;
-  min-height:36px;
-  width:36px;
-  height:36px;
-  padding:0;
-  display:grid;
-  place-items:center;
-  background:#f2b63218;
-  border:1px solid #7a6020;
-  color:var(--gold);
-  font-size:18px;
-  border-radius:9px;
-}
-
-.inline-editor {
-  display:flex;
-  align-items:center;
-  gap:8px;
-  padding:0 16px 14px;
-  border-top:1px solid var(--line);
-  background:#0c0f17;
-}
-
-.inline-editor input {
-  min-width:0;
-  flex:1;
-  min-height:42px;
-  margin-top:12px;
-  margin-bottom:0;
-  text-align:center;
-  font-weight:700;
-}
-
-.inline-editor button {
-  min-height:42px;
-  margin-top:12px;
-  padding:0 14px;
-  white-space:nowrap;
-}
-
-.inline-editor input { width:100%; }
+/* SCORE ENTRY */
 
 .team-card {
   padding:0;
@@ -686,7 +637,6 @@ let db = loadDB();
 let activeId = null;
 let page = 'home';
 let expandedTeam = null;
-let editingTeam = null;
 let toastTimer = null;
 
 /* DATABASE */
@@ -742,7 +692,6 @@ function toast(msg) {
 function go(p) {
   page = p;
   expandedTeam = null;
-  editingTeam = null;
   render();
   window.scrollTo(0,0);
 }
@@ -833,28 +782,14 @@ function removeTeam(id) {
   render();
 }
 
-/* POINTS EDITING */
+/* SCORE ENTRY */
 
 function toggleTeam(id) {
   expandedTeam = expandedTeam === id ? null : id;
-  editingTeam = null;
   render();
 }
 
-function editTeamPoints(id) {
-  editingTeam = editingTeam === id ? null : id;
-  render();
-
-  if(editingTeam === id) {
-    const input = document.getElementById('editPointsInput-' + id);
-    if(input) {
-      input.focus();
-      input.select();
-    }
-  }
-}
-
-function addTeamScore(id) {
+function updateTeam(id) {
   const t = tournament();
   const team = t.teams.find(x => x.id === id);
 
@@ -863,7 +798,9 @@ function addTeamScore(id) {
     return;
   }
 
-  const input = document.getElementById('addScoreInput-' + id);
+  // Find this exact team's input.
+  const input = document.getElementById('scoreInput-' + id);
+
   if(!input) {
     toast('Score input not found');
     return;
@@ -872,7 +809,7 @@ function addTeamScore(id) {
   const rawScore = input.value.trim();
 
   if(rawScore === '') {
-    toast('Please enter a match score');
+    toast('Please enter a score');
     input.focus();
     return;
   }
@@ -885,55 +822,17 @@ function addTeamScore(id) {
     return;
   }
 
-  // Add this match's score to the existing cumulative total.
+  // Add the match score to the cumulative total.
   team.total = Number(team.total || 0) + score;
   team.updates = Number(team.updates || 0) + 1;
 
   saveDB();
-  editingTeam = null;
+
+  expandedTeam = null;
+
   render();
+
   toast('+' + score + ' points added to ' + team.name);
-}
-
-function updateTeam(id) {
-  const t = tournament();
-  const team = t.teams.find(x => x.id === id);
-
-  if(!team) {
-    toast('Team not found');
-    return;
-  }
-
-  const input = document.getElementById('editPointsInput-' + id);
-
-  if(!input) {
-    toast('Points input not found');
-    return;
-  }
-
-  const rawPoints = input.value.trim();
-
-  if(rawPoints === '') {
-    toast('Please enter the new total');
-    input.focus();
-    return;
-  }
-
-  const points = Number(rawPoints);
-
-  if(!Number.isFinite(points) || points < 0) {
-    toast('Please enter a valid points value');
-    input.focus();
-    return;
-  }
-
-  // Pencil edit replaces the entire existing total.
-  team.total = points;
-
-  saveDB();
-  editingTeam = null;
-  render();
-  toast('Total points changed for ' + team.name);
 }
 
 /* LEADERBOARD */
@@ -1089,9 +988,11 @@ function renderTeams(t) {
 function renderUpdate(t) {
   return `
     <div style="margin-bottom:18px">
-      <div class="kicker" style="margin-bottom:4px">Manage team scores</div>
+      <div class="kicker" style="margin-bottom:4px">
+        Manual score entry
+      </div>
       <h2>Update points</h2>
-      <p>Select a team to add its match score. Use the pencil only to change its entire total.</p>
+      <p>Select a team, enter its match score and update the total.</p>
     </div>
 
     ${
@@ -1104,70 +1005,60 @@ function renderUpdate(t) {
           <div class="team-top">
             <div class="who">
               <div class="avatar">${esc(x.tag.slice(0,3))}</div>
+
               <div style="min-width:0">
                 <b style="overflow-wrap:anywhere">${esc(x.name)}</b>
                 <span class="tag">${esc(x.tag)}</span>
                 <div class="stats">
-                  <span><strong>${Number(x.total || 0)}</strong> pts</span>
+                  <span>
+                    <strong>${Number(x.total || 0)}</strong> pts
+                  </span>
                 </div>
               </div>
             </div>
 
-            <div class="row" style="flex:0 0 auto">
-              <button
-                type="button"
-                class="edit-points-btn"
-                aria-label="Change entire points total for ${esc(x.name)}"
-                title="Edit entire points total"
-                onclick="editTeamPoints('${x.id}')">✎</button>
-
-              <button
-                type="button"
-                class="${expandedTeam === x.id ? 'secondary' : ''} sm"
-                onclick="toggleTeam('${x.id}')">
-                ${expandedTeam === x.id ? 'Close' : 'Select'}
-              </button>
-            </div>
+            <button
+              type="button"
+              class="${expandedTeam === x.id ? 'secondary' : ''} sm"
+              onclick="toggleTeam('${x.id}')"
+            >
+              ${expandedTeam === x.id ? 'Close' : 'Select team'}
+            </button>
           </div>
 
-          ${
-            expandedTeam === x.id
-            ? `
-              <div class="inline-editor">
-                ${
-                  editingTeam === x.id
-                  ? `
-                    <input
-                      id="editPointsInput-${x.id}"
-                      type="number"
-                      inputmode="decimal"
-                      min="0"
-                      step="any"
-                      value="${Number(x.total || 0)}"
-                      aria-label="New total points for ${esc(x.name)}"
-                      onkeydown="if(event.key === 'Enter'){event.preventDefault();updateTeam('${x.id}');}"
-                    >
-                    <button type="button" onclick="updateTeam('${x.id}')">Update</button>
-                    <button type="button" class="secondary" onclick="editTeamPoints('${x.id}')">Cancel</button>
-                  `
-                  : `
-                    <input
-                      id="addScoreInput-${x.id}"
-                      type="number"
-                      inputmode="decimal"
-                      min="0"
-                      step="any"
-                      placeholder="Match score"
-                      aria-label="Match score to add for ${esc(x.name)}"
-                      onkeydown="if(event.key === 'Enter'){event.preventDefault();addTeamScore('${x.id}');}"
-                    >
-                    <button type="button" onclick="addTeamScore('${x.id}')">Add Score</button>
-                  `
-                }
-              </div>
-            `
-            : ''
-          }
+          <div class="expand ${
+            expandedTeam === x.id ? 'open' : ''
+          }">
+
+            <label for="scoreInput-${x.id}">
+              Enter match score
+            </label>
+
+            <input
+              id="scoreInput-${x.id}"
+              class="score-input"
+              type="number"
+              inputmode="decimal"
+              min="0"
+              step="any"
+              placeholder="Enter points"
+              autocomplete="off"
+              onkeydown="if(event.key === 'Enter'){event.preventDefault();updateTeam('${x.id}');}"
+            >
+
+            <p class="hint">
+              Current total: ${Number(x.total || 0)} points
+            </p>
+
+            <button
+              type="button"
+              class="full mt"
+              onclick="updateTeam('${x.id}')"
+            >
+              Update Points
+            </button>
+
+          </div>
         </section>
       `).join('')
       : `
